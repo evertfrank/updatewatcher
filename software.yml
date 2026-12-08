@@ -170,7 +170,10 @@ items:
     note: Alleen Windows
     downloads:
       - {label: Windows, regex: 'href=["'']([^"'']*LakeController_v{version_us}_\d+\.exe)["'']'}
-    date_link: {page: "https://legacy.adamson.ai/support/downloads-directory/design-and-control/lake-controller", pdf: true, regex: 'href="([^"]*/\d+-lake-controller-v{version_dash}-release-note[^"]*/file)"'}   # release notes-pdf via Adamson
+    date_link:   # eerst Adamson (exacte installerdatum in de bladwijzers), anders de aanmaakdatum van de pdf bij Lab.gruppen
+      - {page: "https://legacy.adamson.ai/support/downloads-directory/design-and-control/lake-controller", pdf: true, regex: 'href="([^"]*/\d+-lake-controller-v{version_dash}-release-note[^"]*/file)"'}
+      - {page: "https://www.labgruppen.com/en/products/0825-AAN?tab=downloads", pdf: true, regex: 'href="([^"]*Release[^"]*?(?:{version_us}|{version})[^"]*\.pdf)"', date_regex: 'PDF-datum (\d{4}-\d{2}-\d{2})'}
+    notes_link: {page: "https://www.labgruppen.com/en/products/0825-AAN?tab=downloads", regex: 'href="([^"]*Release[^"]*?(?:{version_us}|{version})[^"]*\.pdf)"'}   # release notes-pdf van Lab.gruppen zelf
     date_regex: 'Release v{version}\W*Installer\s*\d+\s*\((\d{4}-\d{2}-\d{2})\)'   # bijv. "Patch Release v8.1.7 — Installer 159 (2025-12-09)"
     notes_url: https://legacy.adamson.ai/support/downloads-directory/design-and-control/lake-controller
     notes_label: Release notes (pdf)

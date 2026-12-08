@@ -33,6 +33,9 @@ def pdf_titles(data):
             b = re.sub(r"\\([0-7]{1,3}|.)", lambda e: chr(int(e.group(1), 8)) if e.group(1)[0] in "01234567" else
                        {"n": "\n", "r": "\r", "t": "\t", "b": "\b", "f": "\f"}.get(e.group(1), e.group(1)), v[1:-1], flags=re.S).encode("latin-1", "replace")
         out.append(b[2:].decode("utf-16-be", "replace") if b[:2] == b"\xfe\xff" else b.decode("latin-1"))
+    md = re.search(r"/CreationDate\s*\(D:(\d{4})(\d{2})(\d{2})", raw) or re.search(r"<xmp:CreateDate>(\d{4})-(\d{2})-(\d{2})", raw)
+    if md:   # aanmaakdatum van de pdf, als er geen datum in de tekst staat
+        out.append("PDF-datum " + "-".join(md.groups()))
     return "\n".join(out)
 
 
@@ -177,26 +180,34 @@ def extras(it, r):
     if str(it.get("released", "")).strip():                       # handmatig ingevuld
         released = parse_date(str(it["released"])) or str(it["released"]).strip()
     elif it.get("date_regex"):
-        try:
-            date_url = fill(it.get("date_url", it.get("url", "")), ver)
-            if it.get("date_link"):   # adres van de datumbron eerst opzoeken op een pagina (bijv. de pdf met release notes)
-                lp = it["date_link"]["page"]
-                lm = re.search(vpat(it["date_link"]["regex"], ver), fetch(lp))
-                if not lm:
-                    raise ValueError("link naar release notes niet gevonden")
-                date_url = ("pdftitles:" if it["date_link"].get("pdf") else "") + urllib.parse.urljoin(lp, html.unescape(lm.group(1)))
-            page = fetch(date_url)
-            found = []
-            for dr in (it["date_regex"] if isinstance(it["date_regex"], list) else [it["date_regex"]]):   # meerdere: nieuwste telt
-                m = re.search(vpat(dr, ver), page, re.S)
-                d = parse_date(next((g for g in m.groups() if g), "")) if m else None
-                if d:
-                    found.append(d)
-            released = max(found) if found else None
-            if not released:
+        links = it.get("date_link")
+        links = links if isinstance(links, list) else [links]   # meerdere bronnen: de eerste die een datum geeft telt
+        errs = []
+        for dl in links:
+            try:
+                date_url, regs = fill(it.get("date_url", it.get("url", "")), ver), it["date_regex"]
+                if dl:   # adres van de datumbron eerst opzoeken op een pagina (bijv. de pdf met release notes)
+                    lp = dl["page"]
+                    lm = re.search(vpat(dl["regex"], ver), fetch(lp))
+                    if not lm:
+                        raise ValueError(f"link naar release notes niet gevonden op {urllib.parse.urlparse(lp).hostname}")
+                    date_url = ("pdftitles:" if dl.get("pdf") else "") + urllib.parse.urljoin(lp, html.unescape(lm.group(1)))
+                    regs = dl.get("date_regex", regs)
+                page = fetch(date_url)
+                found = []
+                for dr in (regs if isinstance(regs, list) else [regs]):   # meerdere: nieuwste telt
+                    m = re.search(vpat(dr, ver), page, re.S)
+                    d = parse_date(next((g for g in m.groups() if g), "")) if m else None
+                    if d:
+                        found.append(d)
+                if found:
+                    released = max(found)
+                    break
                 hint(name, "releasedatum", page, ver)
-        except Exception as ex:
-            print(f"INFO {name}: releasedatum ophalen mislukt: {ex}", flush=True)
+            except Exception as ex:
+                errs.append(str(ex)[:120])
+        if not released and errs:
+            print(f"INFO {name}: releasedatum ophalen mislukt: {'; '.join(errs)}", flush=True)
     r["released"] = released
     notes = None
     if it.get("notes_regex"):
@@ -361,7 +372,7 @@ def run():
 
 PALETTE = ["#d4814a", "#7fb8bd", "#ebe8e2", "#e8955a", "#7fb8bd", "#8a9a9f"]  # kleur per categorie, in volgorde van software.yml
 MONTHS = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
-NEW_DAYS = 14
+NEW_DAYS = 7
 FMT = "%Y-%m-%d %H:%M"
 
 def nl_date(s):
@@ -388,10 +399,13 @@ def nl_datetime(s):
         return s
 
 def is_new(i, now):
+    """Label 'Nieuw': de versie is in de laatste 7 dagen uitgebracht (releasedatum), of, zonder exacte releasedatum, in die tijd gezien."""
     try:
         if not i["previous"] or not i["changed"]:
             return False
-        return (datetime.datetime.strptime(now, FMT) - datetime.datetime.strptime(i["changed"], FMT)).days < NEW_DAYS
+        rel = str(i.get("released") or "")
+        when = datetime.datetime.strptime(rel[:10], "%Y-%m-%d") if re.fullmatch(r"\d{4}-\d{2}-\d{2}.*", rel) else datetime.datetime.strptime(i["changed"], FMT)
+        return (datetime.datetime.strptime(now, FMT) - when).days < NEW_DAYS
     except Exception:
         return False
 
@@ -784,7 +798,7 @@ try{my=new Set(JSON.parse(localStorage.getItem(MYKEY)||'[]'))}catch(_){}
 const myCount=document.getElementById('mycount');
 function syncMy(){rows.forEach(r=>{const b=r.querySelector('.mine');if(b){const on=my.has(r.dataset.id);b.setAttribute('aria-pressed',String(on));b.title=b.ariaLabel=on?'Verwijderen uit Mijn favorieten':'Toevoegen aan Mijn favorieten'}});if(myCount)myCount.textContent=[...rows].filter(r=>my.has(r.dataset.id)).length}
 rows.forEach(r=>{const b=r.querySelector('.mine');if(b)b.addEventListener('click',()=>{const id=r.dataset.id;my.has(id)?my.delete(id):my.add(id);try{localStorage.setItem(MYKEY,JSON.stringify([...my]))}catch(_){}syncMy();if(cat==='MY')show()})});
-const byDate=[...rows].sort((a,b)=>{const ra=a.dataset.date||'',rb=b.dataset.date||'';if(!!ra!==!!rb)return ra?-1:1;return rb.localeCompare(ra)||(b.dataset.seen||'').localeCompare(a.dataset.seen||'')});   // releasedatum, nieuwste eerst; zonder releasedatum onderaan
+const day=r=>r.dataset.date||r.dataset.seen||'';const byDate=[...rows].sort((a,b)=>day(b).localeCompare(day(a))||(b.dataset.seen||'').localeCompare(a.dataset.seen||''));   // nieuwste eerst: releasedatum, anders de dag dat de nieuwe versie gezien werd
 function show(c){
   if(c!==undefined)cat=c;
   const term=q.value.trim().toLowerCase(),eff=term?'*':cat;   // zoeken doet altijd ALL
