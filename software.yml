@@ -58,6 +58,23 @@ items:
       - {label: Mac, regex: 'href=["'']([^"'']*DanteController-[\d.]+-macos-arm64\.dmg)["'']'}
     notes_page: "https://www.getdante.com/releases/dante-controller/windows/dante-controller-v{version_dash}-package-windows/"
     notes_regex: '<div[^>]*id="new-features"[^>]*>(.*?)<div[^>]*id="known-issues"'   # nieuwe functies en opgeloste fouten
+  - name: Dante Virtual Soundcard
+    vendor: Audinate
+    website: https://www.getdante.com/products/software-essentials/dante-virtual-soundcard/
+    icon_text: DVS
+    category: NETWORK
+    url: https://www.getdante.com/resources/software-downloads/
+    regex: 'Dante Virtual Soundcard v(\d+(?:\.\d+)+) \(Windows\)'
+    previous_from_page: false
+    notes_url: "https://www.getdante.com/releases/dante-virtual-soundcard/windows/dante-virtual-soundcard-v{version_dash}-windows/"
+    date_url: "https://www.getdante.com/releases/dante-virtual-soundcard/windows/dante-virtual-soundcard-v{version_dash}-windows/"
+    date_regex: 'Release Date:\s*(?:<[^>]*>\s*)*(\d{1,2}(?:st|nd|rd|th)? of [A-Za-z]+ \d{4})'
+    notes_page: "https://www.getdante.com/releases/dante-virtual-soundcard/windows/dante-virtual-soundcard-v{version_dash}-windows/"
+    notes_regex: '<div[^>]*id="new-features"[^>]*>(.*?)<div[^>]*id="known-issues"'   # nieuwe functies en opgeloste fouten
+    note: Licentie nodig (te koop via Audinate)
+    downloads:
+      - {label: Windows, regex: 'href=["'']([^"'']*DVS-{version}_windows\.exe)["'']'}
+      - {label: Mac, regex: 'href=["'']([^"'']*DVS-[\d.]+_macos\.dmg)["'']'}
   - name: QLab
     vendor: Figure 53
     category: PLAYBACK & RECORDING
