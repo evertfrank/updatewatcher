@@ -309,14 +309,14 @@ items:
     website: https://pmc-speakers.com/firmware-downloads/
     url: https://pmc-speakers.com/firmware-downloads/
     insecure_tls: true   # pmc-speakers.com stuurt een onvolledige certificaatketen; alleen voor het uitlezen van deze pagina
-    regex: 'PMC6-8[ -]FW-v(\d+(?:\.\d+)+)\.pmc'   # firmware voor PMC6, PMC6-2, PMC8-2 en PMC8 SUB
+    regex: 'PMC6-8(?:[ -]|%20)FW-v(\d+(?:\.\d+)+)\.pmc'   # spatie staat soms als %20 in de link; firmware voor PMC6, PMC6-2, PMC8-2 en PMC8 SUB
     previous_from_page: false
-    date_regex: '<time datetime="(\d{4}-\d{2}-\d{2})">(?:(?!<time).)*?PMC6-8[ -]FW-v{version}\.pmc'
-    notes_regex: 'PMC6-8[ -]FW-v{version}\.pmc.*?firmware-release__notes">\s*(?:<h4>[^<]*</h4>)?(.*?)</div>'
+    date_regex: '<time datetime="(\d{4}-\d{2}-\d{2})">(?:(?!<time).)*?PMC6-8(?:[ -]|%20)FW-v{version}\.pmc'
+    notes_regex: 'PMC6-8(?:[ -]|%20)FW-v{version}\.pmc.*?firmware-release__notes">\s*(?:<h4>[^<]*</h4>)?(.*?)</div>'
     link: https://pmc-speakers.com/firmware-downloads/
     note: Alleen voor PMC6, PMC6-2, PMC8-2, PMC8-2 SUB en PMC8 SUB (niet voor Master36); installeren via SoundAlign
     downloads:
-      - {label: Firmware, regex: 'href="(/wp-content/themes/pmc-theme/firmware/PMC6-8[ -]FW-v{version}\.pmc)"'}
+      - {label: Firmware, regex: 'href="([^"]*/firmware/PMC6-8(?:[ -]|%20)FW-v{version}\.pmc)"'}
   - name: Rational Acoustics Smaart Suite
     vendor: Rational Acoustics
     category: PA CONTROL & TUNING
