@@ -527,6 +527,8 @@ items:
     regex: '"gullfoss"\s*:\s*"(\d+\.\d+\.\d+)"'
     previous_from_page: false
     link: https://www.soundtheory.com/downloads
+    date_url: lastmod:https://www.soundtheory.com/static/Soundtheory%20Gullfoss%20{version}.dmg   # datum waarop de installer online kwam
+    date_regex: 'Last-Modified (\d{4}-\d{2}-\d{2})'
     notes_url: https://www.soundtheory.com/static/Gullfoss%20Changelog.pdf
     notes_label: Changelog
     note: Eén installer voor alle Gullfoss-edities, ook Live (iLok vereist)

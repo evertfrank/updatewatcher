@@ -1,4 +1,4 @@
-import base64, json, re, socket, sys, time, threading, urllib.request, html, datetime, pathlib, http.server, functools
+import base64, email.utils, json, re, socket, sys, time, threading, urllib.request, html, datetime, pathlib, http.server, functools
 import yaml
 import urllib.parse
 from zoneinfo import ZoneInfo
@@ -66,6 +66,12 @@ def fetch(url):
         if not m:
             raise ValueError(f"geen _payload.json gevonden op {real}")
         return fetch(urllib.parse.urljoin(real, html.unescape(m.group(1))))
+    if url.startswith("lastmod:"):   # alleen de datum waarop een bestand op de server is gezet (Last-Modified), zonder het te downloaden
+        req = urllib.request.Request(url[8:], method="HEAD", headers={"User-Agent": "Mozilla/5.0 update-watcher"})
+        lm = open_v4_retry(req, timeout=30, context=tls_for(url[8:])).headers.get("Last-Modified")
+        if not lm:
+            raise ValueError("server geeft geen Last-Modified")
+        return "Last-Modified " + email.utils.parsedate_to_datetime(lm).strftime("%Y-%m-%d")
     if url.startswith("b64:"):   # "b64:<attribuut>:<url>": de pagina bewaart zijn gegevens base64-gecodeerd in dat attribuut
         _, attr, real = url.split(":", 2)
         m = re.search(re.escape(attr) + r'="([A-Za-z0-9+/=]+)"', fetch(real))
