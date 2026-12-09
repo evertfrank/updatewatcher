@@ -571,12 +571,43 @@ HAT = ('<svg class="hat" viewBox="0 0 28 22" aria-hidden="true"><path d="M3 17C6
        '<path d="M21 3c3 2 4 5 4 8" fill="none" stroke="#c8323f" stroke-width="3" stroke-linecap="round"/>'
        '<rect x="1" y="14.5" width="23" height="5.5" rx="2.75" fill="#fff"/><circle cx="25" cy="12" r="2.8" fill="#fff"/></svg>')
 
+SNOWMAN = ('<svg class="snowman" viewBox="0 0 64 80" aria-hidden="true">'
+           '<g class="sm-body">'
+           '<g class="sm-arm sm-left"><path d="M16 44L4 36M8 39l-3 -6M8 39l-6 1" stroke="#6b4a2b" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>'
+           '<g class="sm-arm sm-right"><path d="M48 44l12-8M56 39l3-6M56 39l6 1" stroke="#6b4a2b" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>'
+           '<circle cx="32" cy="60" r="17" fill="#fff"/><path d="M19 66a17 17 0 0 0 26 4" fill="none" stroke="#c4d6e6" stroke-width="3" stroke-linecap="round"/>'
+           '<circle cx="32" cy="35" r="12" fill="#fff"/>'
+           '<circle cx="32" cy="55" r="1.6" fill="#22302a"/><circle cx="32" cy="62" r="1.6" fill="#22302a"/>'
+           '<path d="M21 26h22l-2 4H23z" fill="#c8323f"/><path d="M38 28l4 10 -4 1-3-9z" fill="#a8263a"/>'
+           '<circle cx="28" cy="33" r="1.5" fill="#22302a"/><circle cx="36" cy="33" r="1.5" fill="#22302a"/>'
+           '<path d="M32 36l8 2-8 1.4z" fill="#f08a2c"/><path d="M28 40q4 2.5 8 0" fill="none" stroke="#22302a" stroke-width="1.2" stroke-linecap="round"/>'
+           '<path d="M23 24h18v2H23z" fill="#22302a"/><rect x="26" y="12" width="12" height="13" rx="1.5" fill="#22302a"/><rect x="26" y="20" width="12" height="2.5" fill="#c8323f"/>'
+           '</g></svg>')
+
 def garland_css():
     """Lichtsnoer als herhalend achtergrondplaatje (rood, goud, groen, ijsblauw)."""
     bulbs = "".join(f'<path d="M{x - 1.6} {y}h3.2v2.6h-3.2z" fill="%23d9d2c0"/><ellipse cx="{x}" cy="{y + 6.2}" rx="3.1" ry="4.4" fill="{c}"/>'
                     for x, y, c in ((18, 6.2, "%23e0473f"), (54, 6.2, "%23f2c14e"), (90, 6.2, "%2357c27a"), (126, 6.2, "%239fd0ff")))
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="144" height="22"><path d="M0 3Q36 13 72 3T144 3" fill="none" stroke="%2389b79a" stroke-opacity=".7" stroke-width="1.2"/>{bulbs}</svg>')
     return 'url("data:image/svg+xml;utf8,' + svg.replace('"', "'").replace("<", "%3C").replace(">", "%3E") + '")'
+
+def snowfall_css():
+    """Sneeuw over de hele pagina: drie lagen vlokjes die met verschillende snelheid vallen (alleen transform, dus licht voor de browser)."""
+    import random
+    rnd = random.Random(7)   # vast patroon
+    heights = (600, 300, 200, 150, 120)
+    css = []
+    for n, (count, rmin, rmax, dur, op) in enumerate(((14, 1.2, 2.0, 38, .9), (12, 1.8, 2.8, 26, .85), (8, 2.6, 3.6, 17, .8)), 1):
+        layers, sizes = [], []
+        for _ in range(count):
+            w, h = rnd.choice((233, 277, 311, 349, 389, 431)), rnd.choice(heights)
+            x, y, r = rnd.randint(0, w), rnd.randint(0, h), round(rnd.uniform(rmin, rmax), 1)
+            col = "rgba(255,255,255,.95)" if rnd.random() < .6 else "rgba(196,214,230,.95)"
+            layers.append(f"radial-gradient(circle at {x}px {y}px,{col} {r}px,transparent {r + .7:.1f}px)")
+            sizes.append(f"{w}px {h}px")
+        css.append(f".xmas .snowfall i:nth-child({n}){{background-image:{','.join(layers)};background-size:{','.join(sizes)};"
+                   f"animation-duration:{dur}s,{dur // 3}s;opacity:{op}}}")
+    return "\n".join(css)
 
 def render(items, now, contact=None, categories=None, strip=None, kerst="auto"):
     e = html.escape
@@ -626,7 +657,9 @@ def render(items, now, contact=None, categories=None, strip=None, kerst="auto"):
     xmas = kerst_actief(now, kerst)
     page = PAGE.replace("__BODYCLASS__", "xmas" if xmas else "").replace("__HAT__", HAT if xmas else "")
     page = page.replace("__XMAS__", '<div class="snow" aria-hidden="true"></div><div class="garland" aria-hidden="true"></div>' if xmas else "")
-    page = page.replace("/*__GARLAND__*/", f".xmas .garland{{background-image:{garland_css()}}}")
+    page = page.replace("/*__GARLAND__*/", f".xmas .garland{{background-image:{garland_css()}}}\n" + (snowfall_css() if xmas else ""))
+    page = page.replace("__SNOWMAN__", SNOWMAN if xmas else "")
+    page = page.replace("__SNOWFALL__", '<div class="snowfall" aria-hidden="true"><i></i><i></i><i></i></div>' if xmas else "")
     return (page.replace("__ASK__", ask).replace("__DIALOG__", dialog).replace("__NOW__", e(nl_datetime(now)))
                 .replace("__SUMMARY__", e(summary)).replace("__BANNER__", banner_svg()).replace("__LOGO__", logo_svg(lit_col="#ffffff", hot_col="#9fd0ff", dim_col="#4b7fac", needle_col="#ffffff")).replace("__MARK__", logo_svg(cls="mark", lit_col="#ffffff", hot_col="#9fd0ff", dim_col="#3d6f9c", needle_col="#ffffff")).replace("__SW__", "".join(f"<i>{ch}</i>" for ch in "SOFTWARE")).replace("__FAVICON__", "data:image/svg+xml," + urllib.parse.quote(logo_svg(tile=True, lit_col="#ffffff", hot_col="#9fd0ff", dim_col="#3d6f9c", needle_col="#ffffff").replace(' class="logo"', '').replace("<svg ", "<svg xmlns='http://www.w3.org/2000/svg' ", 1))).replace("__LAYOUT__", layout).replace("__SEARCH__", search))
 
@@ -823,6 +856,18 @@ body.xmas{--blue:#1d5c3a;--blue-dark:#123d26;--blue-soft:#e5f1e9;--blue-mid:#cfe
 background-image:radial-gradient(1.6px 1.6px at 18px 12px,#fff 60%,transparent 70%),radial-gradient(1.2px 1.2px at 74px 40px,#fff 60%,transparent 70%),radial-gradient(2px 2px at 132px 24px,#fff 60%,transparent 70%),radial-gradient(1.3px 1.3px at 190px 52px,#fff 60%,transparent 70%),radial-gradient(1.7px 1.7px at 246px 8px,#fff 60%,transparent 70%);
 background-size:260px 64px;animation:snow 9s linear infinite}
 @keyframes snow{to{background-position:30px 64px}}
+.xmas .snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.xmas .topbar,.xmas .hero,.xmas .wrap{position:relative;z-index:1}   /* sneeuw alleen op de achtergrond, achter de vlakken */
+.xmas .snowfall i{position:absolute;left:-20px;right:-20px;top:-600px;height:calc(100% + 600px);animation:fall linear infinite,sway ease-in-out infinite alternate}
+@keyframes fall{from{transform:translateY(0)}to{transform:translateY(600px)}}
+@keyframes sway{from{margin-left:-10px}to{margin-left:10px}}
+.xmas .snowman{width:2.6rem;height:3.25rem;margin:-.7rem 0 -.25rem .25rem;overflow:visible;flex:none}
+.xmas .sm-body{transform-origin:32px 78px;animation:sm-dance 1.1s ease-in-out infinite}
+.xmas .sm-arm{animation:sm-wave .55s ease-in-out infinite alternate}
+.xmas .sm-left{transform-origin:16px 44px}.xmas .sm-right{transform-origin:48px 44px;animation-delay:-.55s}
+@keyframes sm-dance{0%,100%{transform:translateY(0) rotate(-7deg)}25%{transform:translateY(-4px) rotate(0)}50%{transform:translateY(0) rotate(7deg)}75%{transform:translateY(-4px) rotate(0)}}
+@keyframes sm-wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){.xmas .snowfall i,.xmas .sm-body,.xmas .sm-arm{animation:none}}
 @media (prefers-reduced-motion:reduce){.xmas .snow{animation:none}}
 .xmas .art rect[fill="#9fd0ff"]{fill:#f2c14e}
 .xmas .mark [fill="#9fd0ff"]{fill:#f2c14e}.xmas .mark [stroke="#9fd0ff"]{stroke:#f2c14e}.xmas .mark [fill="#3d6f9c"]{fill:#3f7a58}.xmas .mark [stroke="#3d6f9c"]{stroke:#3f7a58}
@@ -839,10 +884,10 @@ background-size:260px 64px;animation:snow 9s linear infinite}
 .xmas .cats button.my[aria-current=true] b,.xmas .cats button.my[aria-current=true] small{color:#f6d3d9}
 .xmas .mine[aria-pressed=true]{background:#b3263a;border-color:#b3263a}
 .xmas footer::after{content:" Fijne feestdagen!"}
-</style></head><body class="__BODYCLASS__">
+</style></head><body class="__BODYCLASS__">__SNOWFALL__
 <header class="topbar"><div class="in"><a class="brand" href="./">__HAT____MARK__<b>Software Update Watcher</b><span>by evertfrank</span></a>__SEARCH__</div></header>
 <h1 class="sr">Software Update Watcher</h1>
-<section class="hero">__BANNER____XMAS__<div class="in"><p class="summary">__SUMMARY__</p><p class="checked">Laatst gecontroleerd __NOW__</p>__ASK__</div></section>
+<section class="hero">__BANNER____XMAS__<div class="in"><p class="summary">__SUMMARY__</p><p class="checked">Laatst gecontroleerd __NOW__</p>__ASK____SNOWMAN__</div></section>
 <div class="wrap">
 __LAYOUT__
 <footer>De lijst wordt elke 6 uur automatisch bijgewerkt.</footer>

@@ -346,6 +346,8 @@ items:
     regex: 'dynamics-User-Manual-v(\d+\.\d+(?:\.\d+)?)\.pdf'   # versie van de nieuwste handleiding (PK Sound noemt de softwareversie nergens anders)
     previous_from_page: false
     link: https://pksound.live/dynamics
+    date_url: "pdftitles:https://pksound.live/docs/dynamics-User-Manual-v{version}.pdf"   # aanmaakdatum van de handleiding bij deze versie
+    date_regex: 'PDF-datum (\d{4}-\d{2}-\d{2})'
     notes_url: "https://pksound.live/docs/dynamics-User-Manual-v{version}.pdf"
     notes_label: Handleiding (pdf)
     note: Versie volgens de handleiding; download na registratie bij PK Sound (Windows en macOS)
