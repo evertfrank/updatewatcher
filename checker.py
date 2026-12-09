@@ -658,7 +658,9 @@ def render(items, now, contact=None, categories=None, strip=None, kerst="auto"):
     page = PAGE.replace("__BODYCLASS__", "xmas" if xmas else "").replace("__HAT__", HAT if xmas else "")
     page = page.replace("__XMAS__", '<div class="snow" aria-hidden="true"></div><div class="garland" aria-hidden="true"></div>' if xmas else "")
     page = page.replace("/*__GARLAND__*/", f".xmas .garland{{background-image:{garland_css()}}}\n" + (snowfall_css() if xmas else ""))
-    page = page.replace("__SNOWMAN__", SNOWMAN if xmas else "")
+    kleurplaat = "https://kerstman.net/kleurplaten/kleurplaat-kerstman-met-de-post-uitdagend.pdf"
+    page = page.replace("__SNOWMAN__", (f'<a class="snowman-link" href="{kleurplaat}" target="_blank" rel="noopener" '
+                                        f'title="Download een kerstkleurplaat" aria-label="Download een kerstkleurplaat (pdf)">{SNOWMAN}</a>') if xmas else "")
     page = page.replace("__SNOWFALL__", '<div class="snowfall" aria-hidden="true"><i></i><i></i><i></i></div>' if xmas else "")
     return (page.replace("__ASK__", ask).replace("__DIALOG__", dialog).replace("__NOW__", e(nl_datetime(now)))
                 .replace("__SUMMARY__", e(summary)).replace("__BANNER__", banner_svg()).replace("__LOGO__", logo_svg(lit_col="#ffffff", hot_col="#9fd0ff", dim_col="#4b7fac", needle_col="#ffffff")).replace("__MARK__", logo_svg(cls="mark", lit_col="#ffffff", hot_col="#9fd0ff", dim_col="#3d6f9c", needle_col="#ffffff")).replace("__SW__", "".join(f"<i>{ch}</i>" for ch in "SOFTWARE")).replace("__FAVICON__", "data:image/svg+xml," + urllib.parse.quote(logo_svg(tile=True, lit_col="#ffffff", hot_col="#9fd0ff", dim_col="#3d6f9c", needle_col="#ffffff").replace(' class="logo"', '').replace("<svg ", "<svg xmlns='http://www.w3.org/2000/svg' ", 1))).replace("__LAYOUT__", layout).replace("__SEARCH__", search))
@@ -861,6 +863,9 @@ background-size:260px 64px;animation:snow 9s linear infinite}
 .xmas .snowfall i{position:absolute;left:-20px;right:-20px;top:-600px;height:calc(100% + 600px);animation:fall linear infinite,sway ease-in-out infinite alternate}
 @keyframes fall{from{transform:translateY(0)}to{transform:translateY(600px)}}
 @keyframes sway{from{margin-left:-10px}to{margin-left:10px}}
+.xmas .snowman-link{display:inline-flex;flex:none;border-radius:6px;cursor:pointer}
+.xmas .snowman-link:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.xmas .snowman-link:hover .sm-body{animation-duration:.6s}
 .xmas .snowman{width:2.6rem;height:3.25rem;margin:-.7rem 0 -.25rem .25rem;overflow:visible;flex:none}
 .xmas .sm-body{transform-origin:32px 78px;animation:sm-dance 1.1s ease-in-out infinite}
 .xmas .sm-arm{animation:sm-wave .55s ease-in-out infinite alternate}
