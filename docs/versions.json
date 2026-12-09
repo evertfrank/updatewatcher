@@ -14,7 +14,7 @@
   "previous": "4.18.0.11",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -53,7 +53,7 @@
   "previous": "5.6.4",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [],
   "released": "2026-10-28",
@@ -91,7 +91,7 @@
   "previous": "7.8.3",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -136,6 +136,116 @@
   "notes_label": "Alle versies en release notes"
  },
  {
+  "name": "Shure Axient Digital AD1/AD2 firmware",
+  "category": "WIRELESS & COMMS",
+  "icon": "icons/www-shure-com.ico",
+  "favorite": false,
+  "icon_text": "AD",
+  "link": "https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ad1-ad2-adx1-adx1m-adx2-and-adx2fd-axient-digital-transmitters",
+  "website": "https://www.shure.com/",
+  "vendor": "Shure",
+  "strip": true,
+  "note": "Ook voor ADX1, ADX1M, ADX2, ADX2FD, AD3 en ADX3; installeren via Shure Update Utility",
+  "version": "1.6.18",
+  "previous": null,
+  "changed": null,
+  "error": null,
+  "checked": "2026-12-09 15:13",
+  "tracked": true,
+  "downloads": [
+   {
+    "label": "Shure Update Utility",
+    "url": "https://www.shure.com/en-EU/products/software/suu"
+   }
+  ],
+  "released": "2026-10-06",
+  "notes": [
+   "New Features",
+   "Adds support for new 1.x GHz transmitter variants",
+   "Adds Preferred Access Point support for compatible ADX transmitters, allowing users to assign a preferred AD610 in systems with multiple ShowLink access points",
+   "Improvements",
+   "Improves Preferred Access Point discovery and selection",
+   "Improves RF mute retention after transmitter restart",
+   "Includes general performance and reliability improvements",
+   "Bug fixes",
+   "Known Issues",
+   "In some environments, a transmitter may not immediately select its preferred access point. ShowLink performance can be affected by RF conditions and access-point placement."
+  ],
+  "notes_url": "https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ad1-ad2-adx1-adx1m-adx2-and-adx2fd-axient-digital-transmitters",
+  "notes_label": "Alle versies en release notes"
+ },
+ {
+  "name": "Shure ULX-D zenders firmware (ULXD1/ULXD2)",
+  "category": "WIRELESS & COMMS",
+  "icon": "icons/www-shure-com.ico",
+  "favorite": false,
+  "icon_text": "UX",
+  "link": "https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ulxd1-2-wireless-transmitter",
+  "website": "https://www.shure.com/",
+  "vendor": "Shure",
+  "strip": true,
+  "note": "Ook voor ULXD6/8; installeren via Shure Update Utility",
+  "version": "2.10.0",
+  "previous": null,
+  "changed": null,
+  "error": null,
+  "checked": "2026-12-09 15:13",
+  "tracked": true,
+  "downloads": [
+   {
+    "label": "Shure Update Utility",
+    "url": "https://www.shure.com/en-EU/products/software/suu"
+   }
+  ],
+  "released": "2025-05-19",
+  "notes": [
+   "Improvements",
+   "Bug fixes"
+  ],
+  "notes_url": "https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ulxd1-2-wireless-transmitter",
+  "notes_label": "Alle versies en release notes"
+ },
+ {
+  "name": "Shure ULX-D ontvangers firmware (ULXD4/4D/4Q)",
+  "category": "WIRELESS & COMMS",
+  "icon": "icons/www-shure-com.ico",
+  "favorite": false,
+  "icon_text": "U4",
+  "link": "https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ulxd4q-quad-channel-digital-wireless-receiver",
+  "website": "https://www.shure.com/",
+  "vendor": "Shure",
+  "strip": true,
+  "note": "Versie van de ULXD4Q; ULXD4 en ULXD4D krijgen meestal dezelfde versie. Installeren via Shure Update Utility",
+  "version": "2.10.0",
+  "previous": null,
+  "changed": null,
+  "error": null,
+  "checked": "2026-12-09 15:13",
+  "tracked": true,
+  "downloads": [
+   {
+    "label": "Shure Update Utility",
+    "url": "https://www.shure.com/en-EU/products/software/suu"
+   }
+  ],
+  "released": "2025-05-19",
+  "notes": [
+   "Improvements",
+   "Bug fixes",
+   "Important",
+   "ULXD4D and ULXD4Q receivers running firmware prior to 1.4.8 must be updated to 1.4.8 before updating to newer versions.",
+   "ULXD4D and ULXD4Q receivers running firmware between 1.4.8 and 2.0.28 must be updated to 2.0.28 before updating to newer versions.",
+   "After 2.0.28 is installed, ULXD4D and ULXD4Q receivers can be updated to the latest available firmware version.",
+   "ULX-D devices that are downgrading to 1.5.6 may report a false failure.",
+   "Workaround: Because this is a false failure, closing the send updates window and going to the main page, Shure Update Utility will show green for the firmware version.",
+   "ULX-D 2.X firmware versions are incompatible with ULX-D or QLX-D 1.X firmware versions. To ensure all receivers and transmitters in a configuration function with each other, update all devices to the same firmware version.",
+   "Known Issues",
+   "Group Scan Deployment and Custom Group Load may not work with other ULXD4/ULXD4D/ ULXD4Q that are running older firmware versions"
+  ],
+  "notes_url": "https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ulxd4q-quad-channel-digital-wireless-receiver",
+  "notes_label": "Alle versies en release notes"
+ },
+ {
   "name": "L-Acoustics Network Manager",
   "category": "PA CONTROL & TUNING",
   "icon": "icons/www-l-acoustics-com.png",
@@ -150,7 +260,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [],
   "released": "2026-07",
@@ -183,7 +293,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [],
   "released": "2026-10",
@@ -214,7 +324,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [],
   "released": "2026-01-05",
@@ -237,7 +347,7 @@
   "previous": "2026.2.2",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -273,7 +383,7 @@
   "previous": "2.5.3",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -305,7 +415,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -368,7 +478,7 @@
   "previous": "8.1.7",
   "changed": "2026-12-01 02:52",
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -396,7 +506,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -447,7 +557,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -479,7 +589,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -511,7 +621,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -539,7 +649,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -571,7 +681,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -603,7 +713,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -635,7 +745,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -667,7 +777,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [],
   "released": null,
@@ -690,7 +800,7 @@
   "previous": "1.0.1.4",
   "changed": "2026-12-09 13:57",
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -726,7 +836,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [],
   "released": null,
@@ -751,7 +861,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -783,7 +893,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -815,7 +925,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -847,7 +957,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -879,7 +989,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -911,7 +1021,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -943,7 +1053,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -975,7 +1085,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1007,7 +1117,7 @@
   "previous": "0.56.3",
   "changed": "2026-11-27 02:26",
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1035,7 +1145,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1067,7 +1177,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [],
   "released": "2026-06-12",
@@ -1092,7 +1202,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1133,7 +1243,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1151,6 +1261,99 @@
   "notes_label": "Changelog"
  },
  {
+  "name": "Kemper Rig Manager",
+  "category": "UTILITIES",
+  "icon": "icons/www-kemper-amps-com.png",
+  "favorite": false,
+  "icon_text": "RM",
+  "link": "https://www.kemper-amps.com/downloads/12/Rig-Manager",
+  "website": "https://www.kemper-amps.com/rig-manager",
+  "vendor": "Kemper",
+  "strip": true,
+  "note": "Inloggen met eigen Kemper-account vereist",
+  "version": "4.3.13",
+  "previous": null,
+  "changed": null,
+  "error": null,
+  "checked": "2026-12-09 15:13",
+  "tracked": true,
+  "downloads": [
+   {
+    "label": "Mac",
+    "url": "https://www.kemper-amps.com/downloads/12/Rig-Manager"
+   },
+   {
+    "label": "Windows",
+    "url": "https://www.kemper-amps.com/downloads/12/Rig-Manager"
+   }
+  ],
+  "released": "2026-09-22",
+  "notes": [
+   "Rig Manager 4 introduces support of PROFILING 2.0 on PROFILER MK 2 series including Player."
+  ],
+  "notes_url": "https://www.kemper-amps.com/downloads/12/Rig-Manager",
+  "notes_label": "Changelog"
+ },
+ {
+  "name": "Kemper Profiler Stage firmware",
+  "category": "UTILITIES",
+  "icon": "icons/www-kemper-amps-com.png",
+  "favorite": false,
+  "icon_text": "KP",
+  "link": "https://www.kemper-amps.com/downloads/6/Operating-System-Updates",
+  "website": "https://www.kemper-amps.com/shop/profiler-stage-b.html",
+  "vendor": "Kemper",
+  "strip": true,
+  "note": "PROFILER OS, geldt voor alle Profiler-modellen; inloggen met eigen Kemper-account vereist",
+  "version": "14.2.2",
+  "previous": null,
+  "changed": null,
+  "error": null,
+  "checked": "2026-12-09 15:13",
+  "tracked": true,
+  "downloads": [
+   {
+    "label": "Firmware",
+    "url": "https://www.kemper-amps.com/downloads/6/Operating-System-Updates"
+   }
+  ],
+  "released": "2026-09-22",
+  "notes": [
+   "PROFILER Operating System 14.2.2.68633/68644",
+   "Creating a PROFILER backup on USB memory stick before updating is a good practice!",
+   "Please refer to the Addendum manual included in this update package for detailed descriptions of new features.",
+   "This PROFILER OS requires at least Rig Manager 4.3.13 for Windows(R)/macOS(R), 1.9.25 for iOS(R), and 1.9.42 for Android(R)/Fire OS(R).",
+   "Rig Manager 4 requires at least Windows(R) 10 (version 1703) or macOS(R) 10.14.",
+   "A dedicated Rig Manager installer for Windows(R) on ARM64 is available, too.",
+   "All PROFILER models running OS 7.3 or higher can be updated in one step.",
+   "PROFILER Head, Rack, PowerHead and PowerRack models running OS versions before 7.3 need to be updated in two steps. If you are in this situation, please open a support ticket and request a special update package including OS 7.3 and instructions.",
+   "Audio",
+   "fixed: S/PDIF Output Volume influencing Noise Gate 2:1 effect",
+   "PROFILER Operating System 14.2.1.67566",
+   "User Interface",
+   "fixed: active Fixed Wah blocking WahPedal to Volume in MK1 units",
+   "PROFILER Operating System 14.2.0.67476",
+   "Audio",
+   "added: Compressor Sidechain for all models and series except Player",
+   "added: Stereo parameter for Vintage Chorus, Hyper Chorus, Air Chorus, and Micro Pitch",
+   "fixed: Fixed Noise Gate was not located pre Parallel Path as should",
+   "User Interface",
+   "added: option at Player to apply Space to all outputs instead of Headphone only",
+   "added: experimental support for MIDI 2.0 UDP at Head MK2, Rack MK2, and Stage MK2 models",
+   "PROFILER Operating System 14.1.2.66277",
+   "Audio",
+   "fixed: possible frequency and level deviations at PROFILEs 1.0 with imported cabinet impulse response as well as Merged PROFILEs",
+   "User Interface",
+   "fixed: WahPedal to Volume final fix",
+   "PROFILER Operating System 14.1.1.66110",
+   "User Interface",
+   "changed: WahPedal to Volume improvements",
+   "PROFILER Operating System 14.1.0.65901"
+  ],
+  "notes_url": "https://www.kemper-amps.com/downloads/6/Operating-System-Updates",
+  "notes_label": "Changelog"
+ },
+ {
   "name": "iLok License Manager",
   "category": "UTILITIES",
   "icon": "icons/www-ilok-com.ico",
@@ -1165,7 +1368,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1197,7 +1400,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1231,7 +1434,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1263,7 +1466,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1295,7 +1498,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1327,7 +1530,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [],
   "released": "2026-01",
@@ -1350,7 +1553,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [],
   "released": null,
@@ -1373,7 +1576,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1405,7 +1608,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1433,7 +1636,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1461,7 +1664,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1489,7 +1692,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1517,7 +1720,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1545,7 +1748,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1573,7 +1776,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1601,7 +1804,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1629,7 +1832,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1657,7 +1860,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1685,7 +1888,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1713,7 +1916,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1725,6 +1928,36 @@
   "notes": null,
   "notes_url": "https://support.digico.biz/hc/en-gb/articles/52664429792529-Version-22-SD-Software",
   "notes_label": "Changelog"
+ },
+ {
+  "name": "DiGiCo Orange Box Controller & firmware",
+  "category": "CONSOLES",
+  "icon": "icons/digico-biz.png",
+  "favorite": false,
+  "icon_text": "OB",
+  "link": "https://support.digico.biz/hc/en-gb/sections/26842246036881",
+  "website": "https://support.digico.biz/hc/en-gb/sections/26842246036881",
+  "vendor": "DiGiCo",
+  "strip": true,
+  "note": "De firmware van de Orange Box wordt bijgewerkt via de Controller-software (USB)",
+  "version": "3.0.0.117",
+  "previous": null,
+  "changed": null,
+  "error": null,
+  "checked": "2026-12-09 15:13",
+  "tracked": true,
+  "downloads": [
+   {
+    "label": "Windows",
+    "url": "https://digico.biz/wp-content/uploads/2026/10/DiGiCo_Orange_Box_Controller_Installer_V3.0.0.117.zip"
+   }
+  ],
+  "released": "2026-10-26",
+  "notes": [
+   "DMI-Dante64@96z cards now support Hyperport functionality"
+  ],
+  "notes_url": "https://support.digico.biz/hc/en-gb/sections/26842246036881",
+  "notes_label": "Release notes"
  },
  {
   "name": "DiGiCo SD Convert",
@@ -1741,7 +1974,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1769,7 +2002,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
@@ -1801,7 +2034,7 @@
   "previous": "Mac 4.34 \u00b7 Windows 1.0.38",
   "changed": "2026-12-08 20:09",
   "error": null,
-  "checked": "2026-12-09 14:46",
+  "checked": "2026-12-09 15:13",
   "tracked": true,
   "downloads": [
    {
