@@ -14,7 +14,7 @@
   "previous": "4.18.0.11",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -53,7 +53,7 @@
   "previous": "5.6.4",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [],
   "released": "2026-10-28",
@@ -91,7 +91,7 @@
   "previous": "7.8.3",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -150,7 +150,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -189,7 +189,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -220,7 +220,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -256,15 +256,25 @@
   "vendor": "L-Acoustics",
   "strip": true,
   "note": "",
-  "version": "2026.3",
-  "previous": "2026.2.1",
-  "changed": "2026-12-09 16:01",
+  "version": "2026.2.1",
+  "previous": "2026.3",
+  "changed": "2026-12-09 16:23",
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [],
-  "released": null,
-  "notes": null,
+  "released": "2026-07",
+  "notes": [
+   "This release pack supersedes the May 21, 2026 release pack, bringing various improvements and issue fixes, and solving performance and stability issues when using large sessions.",
+   "LA Network Manager 2026.2.1",
+   "No new features since LA Network Manager 2026.2:",
+   "New CS1 enclosure sets and factory layouts for LA12X and LA7.16(i) amplified controllers.",
+   "Possibility to connect streams from Milan-AVB talkers implementing Milan 1.3 specification.",
+   "When loading a Soundvision file, in case 4-channel amplified controllers driving the same type of enclosure have unused output channels, the empty channels are automatically filled with the corresponding factory preset.",
+   "When loading a Soundvision file, polarity settings are now imported in LA Network Manager.",
+   "Added shortcut C key to open Autoclimate in the Tuning page.",
+   "Refer to the Read Me file or the LA Network Manager Help for more details."
+  ],
   "notes_url": null,
   "notes_label": "Release notes"
  },
@@ -283,7 +293,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [],
   "released": "2026-10",
@@ -314,7 +324,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [],
   "released": "2026-01-05",
@@ -337,7 +347,7 @@
   "previous": "2026.2.2",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -373,7 +383,7 @@
   "previous": "2.5.3",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -405,7 +415,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -468,7 +478,7 @@
   "previous": "8.1.7",
   "changed": "2026-12-01 02:52",
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -496,7 +506,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -547,7 +557,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -579,7 +589,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -611,7 +621,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -639,7 +649,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -671,7 +681,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -703,7 +713,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -735,7 +745,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -767,7 +777,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [],
   "released": "2026-06-24",
@@ -790,7 +800,7 @@
   "previous": "1.0.1.4",
   "changed": "2026-12-09 13:57",
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -826,7 +836,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [],
   "released": null,
@@ -851,7 +861,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -883,7 +893,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -915,7 +925,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -947,7 +957,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -979,7 +989,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1011,7 +1021,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1043,7 +1053,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1075,7 +1085,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1107,7 +1117,7 @@
   "previous": "0.56.3",
   "changed": "2026-11-27 02:26",
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1135,7 +1145,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1167,7 +1177,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [],
   "released": "2026-06-12",
@@ -1192,7 +1202,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1233,7 +1243,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1265,7 +1275,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1299,7 +1309,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1358,7 +1368,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1390,7 +1400,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1424,7 +1434,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1456,7 +1466,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1488,7 +1498,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1520,7 +1530,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [],
   "released": "2026-01",
@@ -1543,7 +1553,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [],
   "released": null,
@@ -1566,7 +1576,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1598,7 +1608,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1626,7 +1636,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1654,7 +1664,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1682,7 +1692,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1710,7 +1720,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1738,7 +1748,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1766,7 +1776,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1794,7 +1804,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1822,7 +1832,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1850,7 +1860,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1878,7 +1888,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1906,7 +1916,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1934,7 +1944,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1964,7 +1974,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -1992,7 +2002,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
@@ -2024,7 +2034,7 @@
   "previous": "Mac 4.34 \u00b7 Windows 1.0.38",
   "changed": "2026-12-08 20:09",
   "error": null,
-  "checked": "2026-12-09 16:01",
+  "checked": "2026-12-09 16:23",
   "tracked": true,
   "downloads": [
    {
