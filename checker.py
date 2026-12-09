@@ -401,11 +401,14 @@ def nl_datetime(s):
 def is_new(i, now):
     """Label 'Nieuw': de versie is in de laatste 7 dagen uitgebracht (releasedatum), of, zonder exacte releasedatum, in die tijd gezien."""
     try:
-        if not i["previous"] or not i["changed"]:
-            return False
         rel = str(i.get("released") or "")
-        when = datetime.datetime.strptime(rel[:10], "%Y-%m-%d") if re.fullmatch(r"\d{4}-\d{2}-\d{2}.*", rel) else datetime.datetime.strptime(i["changed"], FMT)
-        return (datetime.datetime.strptime(now, FMT) - when).days < NEW_DAYS
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}.*", rel):   # exacte releasedatum bekend: die telt, ook als het programma net is toegevoegd
+            when = datetime.datetime.strptime(rel[:10], "%Y-%m-%d")
+        elif i.get("previous") and i.get("changed"):
+            when = datetime.datetime.strptime(i["changed"], FMT)
+        else:
+            return False
+        return 0 <= (datetime.datetime.strptime(now, FMT) - when).days < NEW_DAYS
     except Exception:
         return False
 

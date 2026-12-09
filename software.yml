@@ -469,7 +469,6 @@ items:
       - {label: Mac, url: "https://oeksound.ams3.cdn.digitaloceanspaces.com/soothe3_v{version}_macos.pkg"}
       - {label: Windows, url: "https://oeksound.ams3.cdn.digitaloceanspaces.com/soothe3_v{version}_win.exe"}
     link: https://oeksound.com/downloads
-    note: Licentie nodig; zonder licentie draait hij als proefversie
   - name: Soundtheory Gullfoss Live
     vendor: Soundtheory
     category: PLUGINS
