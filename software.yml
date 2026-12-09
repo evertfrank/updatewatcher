@@ -85,6 +85,54 @@ items:
     note: Shure vraagt bij downloaden om je gegevens
     notes_regex: '"description":\{"value":"((?:[^"\\]|\\.)*)"\}\s*,\s*"versionNumber":\{"value":"{version}"'   # release notes uit de paginagegevens
     notes_json: true
+  - name: Shure Axient Digital AD1/AD2 firmware
+    vendor: Shure
+    icon_text: AD
+    category: WIRELESS & COMMS
+    url: https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ad1-ad2-adx1-adx1m-adx2-and-adx2fd-axient-digital-transmitters
+    regex: '(\d+\.\d+(?:\.\d+)*)\s*(?:<[^>]*>\s*)*See Release Notes'
+    previous_from_page: false
+    date_regex: '>{version}<.{0,800}?([A-Z][a-z]+ \d{2}, \d{4})'
+    notes_regex: '"description":\{"value":"((?:[^"\\]|\\.)*?)(?:\\u003ch4\\u003eNotes(?:[^"\\]|\\.)*)?"\}\s*,\s*"versionNumber":\{"value":"{version}"'   # zonder het blok met handleidingen
+    notes_json: true
+    link: https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ad1-ad2-adx1-adx1m-adx2-and-adx2fd-axient-digital-transmitters
+    notes_url: https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ad1-ad2-adx1-adx1m-adx2-and-adx2fd-axient-digital-transmitters
+    notes_label: Alle versies en release notes
+    downloads:
+      - {label: Shure Update Utility, url: "https://www.shure.com/en-EU/products/software/suu"}
+    note: Ook voor ADX1, ADX1M, ADX2, ADX2FD, AD3 en ADX3; installeren via Shure Update Utility
+  - name: Shure ULX-D zenders firmware (ULXD1/ULXD2)
+    vendor: Shure
+    icon_text: UX
+    category: WIRELESS & COMMS
+    url: https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ulxd1-2-wireless-transmitter
+    regex: '(\d+\.\d+(?:\.\d+)*)\s*(?:<[^>]*>\s*)*See Release Notes'
+    previous_from_page: false
+    date_regex: '>{version}<.{0,800}?([A-Z][a-z]+ \d{2}, \d{4})'
+    notes_regex: '"description":\{"value":"((?:[^"\\]|\\.)*?)(?:\\u003ch4\\u003eNotes(?:[^"\\]|\\.)*)?"\}\s*,\s*"versionNumber":\{"value":"{version}"'   # zonder het blok met handleidingen
+    notes_json: true
+    link: https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ulxd1-2-wireless-transmitter
+    notes_url: https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ulxd1-2-wireless-transmitter
+    notes_label: Alle versies en release notes
+    downloads:
+      - {label: Shure Update Utility, url: "https://www.shure.com/en-EU/products/software/suu"}
+    note: Ook voor ULXD6/8; installeren via Shure Update Utility
+  - name: Shure ULX-D ontvangers firmware (ULXD4/4D/4Q)
+    vendor: Shure
+    icon_text: U4
+    category: WIRELESS & COMMS
+    url: https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ulxd4q-quad-channel-digital-wireless-receiver
+    regex: '(\d+\.\d+(?:\.\d+)*)\s*(?:<[^>]*>\s*)*See Release Notes'
+    previous_from_page: false
+    date_regex: '>{version}<.{0,800}?([A-Z][a-z]+ \d{2}, \d{4})'
+    notes_regex: '"description":\{"value":"((?:[^"\\]|\\.)*?)(?:\\u003ch4\\u003eNotes(?:[^"\\]|\\.)*)?"\}\s*,\s*"versionNumber":\{"value":"{version}"'   # zonder het blok met handleidingen
+    notes_json: true
+    link: https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ulxd4q-quad-channel-digital-wireless-receiver
+    notes_url: https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ulxd4q-quad-channel-digital-wireless-receiver
+    notes_label: Alle versies en release notes
+    downloads:
+      - {label: Shure Update Utility, url: "https://www.shure.com/en-EU/products/software/suu"}
+    note: Versie van de ULXD4Q; ULXD4 en ULXD4D krijgen meestal dezelfde versie. Installeren via Shure Update Utility
   - name: L-Acoustics Network Manager
     vendor: L-Acoustics
     website: https://www.l-acoustics.com/products/network-manager/
@@ -485,6 +533,43 @@ items:
     downloads:
       - {label: Mac, regex: '"url"\s*:\s*"(https://www\.soundtheory\.com/static/Soundtheory Gullfoss {version}\.dmg)"'}
       - {label: Windows, regex: '"url"\s*:\s*"(https://www\.soundtheory\.com/static/Soundtheory Gullfoss {version}\.zip)"'}
+  - name: Kemper Rig Manager
+    vendor: Kemper
+    category: UTILITIES
+    icon_text: RM
+    icon_site: https://www.kemper-amps.com
+    website: https://www.kemper-amps.com/rig-manager
+    url: https://www.kemper-amps.com/download/load?order=latest&category_id=12&category_name=Rig+Manager   # lijst die hun downloadpagina zelf ophaalt, nieuwste eerst
+    regex: 'Rig Manager (\d+\.\d+\.\d+) for macOS'
+    previous_from_page: false
+    date_regex: 'Rig Manager {version} for macOS.*?Date: (\d{4}-\d{2}-\d{2})'
+    notes_regex: 'Rig Manager {version} for macOS\\u003C\\/h5\\u003E.*?\\u003Cpre.*?\\u003E(.*?)\\u003C\\/pre'
+    notes_json: true
+    notes_url: https://www.kemper-amps.com/downloads/12/Rig-Manager
+    notes_label: Changelog
+    link: https://www.kemper-amps.com/downloads/12/Rig-Manager
+    downloads:
+      - {label: Mac, url: "https://www.kemper-amps.com/downloads/12/Rig-Manager"}
+      - {label: Windows, url: "https://www.kemper-amps.com/downloads/12/Rig-Manager"}
+    note: Inloggen met eigen Kemper-account vereist
+  - name: Kemper Profiler Stage firmware
+    vendor: Kemper
+    category: UTILITIES
+    icon_text: KP
+    icon_site: https://www.kemper-amps.com
+    website: https://www.kemper-amps.com/shop/profiler-stage-b.html
+    url: https://www.kemper-amps.com/download/load?order=latest&category_id=6&category_name=Operating+System+Updates
+    regex: 'PROFILER Operating System (\d+(?:\.\d+)+) Release'
+    previous_from_page: false
+    date_regex: 'PROFILER Operating System {version} Release.*?Date: (\d{4}-\d{2}-\d{2})'
+    notes_regex: 'PROFILER Operating System {version} Release[^\\]*\\u003C\\/h5\\u003E.*?\\u003Cpre.*?\\u003E(.*?)\\u003C\\/pre'
+    notes_json: true
+    notes_url: https://www.kemper-amps.com/downloads/6/Operating-System-Updates
+    notes_label: Changelog
+    link: https://www.kemper-amps.com/downloads/6/Operating-System-Updates
+    downloads:
+      - {label: Firmware, url: "https://www.kemper-amps.com/downloads/6/Operating-System-Updates"}
+    note: PROFILER OS, geldt voor alle Profiler-modellen; inloggen met eigen Kemper-account vereist
   - name: iLok License Manager
     vendor: PACE
     category: UTILITIES
@@ -815,6 +900,23 @@ items:
       - {label: Windows, regex: 'value=\\?"(https://[^"\\]*DiGiCo_SD12_V[0-9-]+_Offline_Installer\.zip)', fallback: https://digico.biz/wp-content/uploads/2026/06/DiGiCo_SD12_V2242_Offline_Installer.zip}
     notes_url: https://support.digico.biz/hc/en-gb/articles/52664429792529-Version-22-SD-Software
     notes_label: Changelog
+  - name: DiGiCo Orange Box Controller & firmware
+    vendor: DiGiCo
+    category: CONSOLES
+    icon_text: OB
+    icon_site: https://digico.biz
+    website: https://support.digico.biz/hc/en-gb/sections/26842246036881
+    url: https://support.digico.biz/api/v2/help_center/en-gb/sections/26842246036881/articles.json?sort_by=created_at&sort_order=desc   # Zendesk-API: nieuwste artikel eerst
+    regex: 'Orange Box Controller V(\d+(?:\.\d+)+)'
+    previous_from_page: false
+    date_regex: '"created_at":"(\d{4}-\d{2}-\d{2})T[^"]*"(?:(?!"created_at").)*?Orange Box Controller V{version}"'
+    notes_regex: 'New features in V{version}</h3>(.*?)</ul>'
+    notes_json: true
+    notes_url: https://support.digico.biz/hc/en-gb/sections/26842246036881
+    link: https://support.digico.biz/hc/en-gb/sections/26842246036881
+    downloads:
+      - {label: Windows, regex: 'data-link=\\?"(https://[^"\\]*Orange_Box_Controller_Installer_V{version}\.zip)'}
+    note: De firmware van de Orange Box wordt bijgewerkt via de Controller-software (USB)
   - name: DiGiCo SD Convert
     vendor: DiGiCo
     category: CONSOLES
