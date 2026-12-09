@@ -454,6 +454,22 @@ items:
     notes_regex: 'changelog-version">\s*V{version}\s*</span>.*?<p>(.*?)</p>'
     link: https://www.alphalabsaudio.com/defeedback/
     note: Download na akkoord met de voorwaarden op hun site
+  - name: oeksound soothe3
+    vendor: oeksound
+    category: PLUGINS
+    website: https://oeksound.com/plugins/soothe3
+    url: https://oeksound.com/changelog/soothe3
+    regex: '<h3>(\d+\.\d+\.\d+)</h3>'                   # bovenste versie in de change log
+    previous_from_page: false
+    date_regex: '<h3>{version}</h3>\s*<small[^>]*>Released on ([A-Z][a-z]+ \d{1,2}, \d{4})'
+    notes_regex: '<h3>{version}</h3>.*?(<ul>.*?</ul>)'
+    notes_url: https://oeksound.com/changelog/soothe3
+    notes_label: Change log
+    downloads:
+      - {label: Mac, url: "https://oeksound.ams3.cdn.digitaloceanspaces.com/soothe3_v{version}_macos.pkg"}
+      - {label: Windows, url: "https://oeksound.ams3.cdn.digitaloceanspaces.com/soothe3_v{version}_win.exe"}
+    link: https://oeksound.com/downloads
+    note: Licentie nodig; zonder licentie draait hij als proefversie
   - name: Soundtheory Gullfoss Live
     vendor: Soundtheory
     category: PLUGINS
