@@ -14,7 +14,7 @@
   "previous": "4.18.0.11",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -39,6 +39,48 @@
   "notes_label": "Release notes"
  },
  {
+  "name": "Dante Virtual Soundcard",
+  "category": "NETWORK",
+  "icon": "icons/www-getdante-com.png",
+  "favorite": false,
+  "icon_text": "DVS",
+  "link": "https://www.getdante.com/resources/software-downloads/",
+  "website": "https://www.getdante.com/products/software-essentials/dante-virtual-soundcard/",
+  "vendor": "Audinate",
+  "strip": true,
+  "note": "Licentie nodig (te koop via Audinate)",
+  "version": "4.5.2.3",
+  "previous": null,
+  "changed": null,
+  "error": null,
+  "checked": "2026-12-09 16:50",
+  "tracked": true,
+  "downloads": [
+   {
+    "label": "Windows",
+    "url": "https://audinate-software-updates.sgp1.cdn.digitaloceanspaces.com/DanteVirtualSoundcard/4/4.5/DVS-4.5.2.3_windows.exe"
+   },
+   {
+    "label": "Mac",
+    "url": "https://audinate-software-updates.sgp1.cdn.digitaloceanspaces.com/DanteVirtualSoundcard/4/4.5/macOS/DVS-4.5.2.3_macos.dmg"
+   }
+  ],
+  "released": "2025-10-07",
+  "notes": [
+   "None (maintenance release)",
+   "DS-2299: Clicking Start when unlicensed will now show a warning dialog",
+   "DS-2182: Subscription incorrectly resolves to a unicast flow when transitioning from maximum receive flow exceeded state",
+   "DS-2103: DVS Pro License will now show the full term of your subscription",
+   "DS-2024: DVS can choose an invalid subnet mask on AWS hosts",
+   "DS-2002: Two domain leaders can show when DVS Pro is enrolled within a domain",
+   "DS-1705: DVS in 256-channel mode reverts back to 256\u00d7256 channels and default latency even if the configuration has changed when DVS manager is restarted (or VM is rebooted)",
+   "DS-524: DVS processes were susceptible to large clock time changes in the operating system",
+   "DS-1896: Resolved an issue where Dante Virtual Soundcard (DVS) could incorrectly appear as a second domain clock leader within a Dante Domain Manager (DDM) domain"
+  ],
+  "notes_url": "https://www.getdante.com/releases/dante-virtual-soundcard/windows/dante-virtual-soundcard-v4-5-2-3-windows/",
+  "notes_label": "Release notes"
+ },
+ {
   "name": "QLab",
   "category": "PLAYBACK & RECORDING",
   "icon": "icons/qlab-app.png",
@@ -53,7 +95,7 @@
   "previous": "5.6.4",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [],
   "released": "2026-10-28",
@@ -91,7 +133,7 @@
   "previous": "7.8.3",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -150,7 +192,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -189,7 +231,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -220,7 +262,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -256,23 +298,35 @@
   "vendor": "L-Acoustics",
   "strip": true,
   "note": "",
-  "version": "2026.2.1",
-  "previous": "2026.3",
-  "changed": "2026-12-09 16:23",
+  "version": "2026.3",
+  "previous": "2026.2.1",
+  "changed": "2026-12-09 16:50",
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [],
-  "released": "2026-07",
+  "released": "2026-12",
   "notes": [
-   "This release pack supersedes the May 21, 2026 release pack, bringing various improvements and issue fixes, and solving performance and stability issues when using large sessions.",
-   "LA Network Manager 2026.2.1",
-   "No new features since LA Network Manager 2026.2:",
-   "New CS1 enclosure sets and factory layouts for LA12X and LA7.16(i) amplified controllers.",
-   "Possibility to connect streams from Milan-AVB talkers implementing Milan 1.3 specification.",
-   "When loading a Soundvision file, in case 4-channel amplified controllers driving the same type of enclosure have unused output channels, the empty channels are automatically filled with the corresponding factory preset.",
-   "When loading a Soundvision file, polarity settings are now imported in LA Network Manager.",
-   "Added shortcut C key to open Autoclimate in the Tuning page.",
+   "New in this drive system release pack.",
+   "LA Network Manager 2026.3",
+   "Level meters are now displayed for 4-channel amplified controllers in the Mute view of the Live page.",
+   "When the LF polar pattern is changed for L Series in the Preset Selector, associated M1 measurements can be kept or deleted. Kept measurements are marked with a question mark icon in the M1 panel. Refer to the embedded help for more information.",
+   "Added a Clear Sources button in the Input Selector panel. Refer to the embedded help for more information.",
+   "On the Setup page, preset information is now displayed for each module of L Series loudspeaker enclosures.",
+   "Added detection of grill obstruction to the Load Checker for A15(i) Wide/Focus loudspeaker enclosures. Refer to the embedded help for more information.",
+   "Improved level meter display on the compact views of the Tuning and Live pages.",
+   "Firmware updates are now supported for all devices in L-Acoustics Device Scanner. Refer to the embedded help for more information.",
+   "Drive system firmware 2.19.0",
+   "New DSP algorithm to detect grill obstruction on A15(i) Wide/Focus enclosures.",
+   "AES67 on LA1.16i, LA2Xi, and LA7.16i:",
+   "Improved interoperability with third-party GrandMaster devices that use PTP synchronization intervals of 250 ms.",
+   "Improved synchronization in redundant AES67 networks using PTP boundary clocks.",
+   "HTTP API:",
+   "HTTP error codes are now returned for requests that cannot be performed (for example: 400 Bad Request, 403 Forbidden, 404 Not Found).",
+   "New read-only node api/configuration/locked reports when the unit is locked by LA Network Manager. HTTP API requests receive a 403 Forbidden error while the unit is locked.",
+   "Preset library and enclosure library 7.19",
+   "New enclosure sets and factory layouts for L1/L1D 16-channel active progressive curvature WST enclosures.",
+   "Updated the [CS1_60] preset for optimized rejection.",
    "Refer to the Read Me file or the LA Network Manager Help for more details."
   ],
   "notes_url": null,
@@ -293,7 +347,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [],
   "released": "2026-10",
@@ -324,7 +378,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [],
   "released": "2026-01-05",
@@ -347,7 +401,7 @@
   "previous": "2026.2.2",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -383,7 +437,7 @@
   "previous": "2.5.3",
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -415,7 +469,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -478,7 +532,7 @@
   "previous": "8.1.7",
   "changed": "2026-12-01 02:52",
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -506,7 +560,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -557,7 +611,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -589,7 +643,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -621,7 +675,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -649,7 +703,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -681,7 +735,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -713,7 +767,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -745,7 +799,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -777,7 +831,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [],
   "released": "2026-06-24",
@@ -800,7 +854,7 @@
   "previous": "1.0.1.4",
   "changed": "2026-12-09 13:57",
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -836,7 +890,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [],
   "released": null,
@@ -861,7 +915,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -893,7 +947,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -925,7 +979,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -957,7 +1011,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -989,7 +1043,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1021,7 +1075,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1053,7 +1107,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1085,7 +1139,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1117,7 +1171,7 @@
   "previous": "0.56.3",
   "changed": "2026-11-27 02:26",
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1145,7 +1199,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1177,7 +1231,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [],
   "released": "2026-06-12",
@@ -1202,7 +1256,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1243,7 +1297,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1275,7 +1329,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1309,7 +1363,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1368,7 +1422,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1400,7 +1454,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1434,7 +1488,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1466,7 +1520,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1498,7 +1552,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1530,7 +1584,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [],
   "released": "2026-01",
@@ -1553,7 +1607,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [],
   "released": null,
@@ -1576,7 +1630,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1608,7 +1662,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1636,7 +1690,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1664,7 +1718,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1692,7 +1746,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1720,7 +1774,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1748,7 +1802,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1776,7 +1830,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1804,7 +1858,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1832,7 +1886,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1860,7 +1914,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1888,7 +1942,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1916,7 +1970,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1944,7 +1998,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -1974,7 +2028,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -2002,7 +2056,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
@@ -2034,7 +2088,7 @@
   "previous": "Mac 4.34 \u00b7 Windows 1.0.38",
   "changed": "2026-12-08 20:09",
   "error": null,
-  "checked": "2026-12-09 16:23",
+  "checked": "2026-12-09 16:50",
   "tracked": true,
   "downloads": [
    {
