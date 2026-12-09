@@ -367,7 +367,7 @@ def run():
             r["icon"] = site_icon(it)
         out.append(r)
     f.write_text(json.dumps(out, indent=1))
-    (DATA / "index.html").write_text(render(out, now, cfg.get("contact"), cfg.get("categories"), cfg.get("strip_vendors")))
+    (DATA / "index.html").write_text(render(out, now, cfg.get("contact"), cfg.get("categories"), cfg.get("strip_vendors"), cfg.get("kerst", "auto")))
     return cfg.get("interval_hours", 6)
 
 PALETTE = ["#d4814a", "#7fb8bd", "#ebe8e2", "#e8955a", "#7fb8bd", "#8a9a9f"]  # kleur per categorie, in volgorde van software.yml
@@ -551,7 +551,25 @@ def cat_label(c):
         words[0] = words[0][:1].upper() + words[0][1:]
     return " ".join(words)
 
-def render(items, now, contact=None, categories=None, strip=None):
+def kerst_actief(now, setting="auto"):
+    """Kerstthema: vanzelf aan van 1 december t/m 6 januari. In software.yml te forceren met kerst: true of uit te zetten met kerst: false."""
+    if isinstance(setting, bool):
+        return setting
+    d = datetime.datetime.strptime(now, FMT)
+    return d.month == 12 or (d.month == 1 and d.day <= 6)
+
+HAT = ('<svg class="hat" viewBox="0 0 28 22" aria-hidden="true"><path d="M3 17C6 8 12 2 21 3c2 3 3 7 2 11" fill="#c8323f"/>'
+       '<path d="M21 3c3 2 4 5 4 8" fill="none" stroke="#c8323f" stroke-width="3" stroke-linecap="round"/>'
+       '<rect x="1" y="14.5" width="23" height="5.5" rx="2.75" fill="#fff"/><circle cx="25" cy="12" r="2.8" fill="#fff"/></svg>')
+
+def garland_css():
+    """Lichtsnoer als herhalend achtergrondplaatje (rood, goud, groen, ijsblauw)."""
+    bulbs = "".join(f'<path d="M{x - 1.6} {y}h3.2v2.6h-3.2z" fill="%23d9d2c0"/><ellipse cx="{x}" cy="{y + 6.2}" rx="3.1" ry="4.4" fill="{c}"/>'
+                    for x, y, c in ((18, 6.2, "%23e0473f"), (54, 6.2, "%23f2c14e"), (90, 6.2, "%2357c27a"), (126, 6.2, "%239fd0ff")))
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="144" height="22"><path d="M0 3Q36 13 72 3T144 3" fill="none" stroke="%2389b79a" stroke-opacity=".7" stroke-width="1.2"/>{bulbs}</svg>')
+    return 'url("data:image/svg+xml;utf8,' + svg.replace('"', "'").replace("<", "%3C").replace(">", "%3E") + '")'
+
+def render(items, now, contact=None, categories=None, strip=None, kerst="auto"):
     e = html.escape
     # categorieën uit software.yml (volgorde = volgorde van de zijbalk); een categorie die alleen bij een programma staat komt erbij
     canon = {}
@@ -596,7 +614,11 @@ def render(items, now, contact=None, categories=None, strip=None):
         dialog = DIALOG.replace("__ENDPOINT__", e(endpoint)).replace("__KEYFIELD__", keyfield)
     elif mail:
         ask = f'<a class="ask" href="mailto:{e(mail)}?subject=Software%20updates">Mis je iets?</a>'
-    return (PAGE.replace("__ASK__", ask).replace("__DIALOG__", dialog).replace("__NOW__", e(nl_datetime(now)))
+    xmas = kerst_actief(now, kerst)
+    page = PAGE.replace("__BODYCLASS__", "xmas" if xmas else "").replace("__HAT__", HAT if xmas else "")
+    page = page.replace("__XMAS__", '<div class="snow" aria-hidden="true"></div><div class="garland" aria-hidden="true"></div>' if xmas else "")
+    page = page.replace("/*__GARLAND__*/", f".xmas .garland{{background-image:{garland_css()}}}")
+    return (page.replace("__ASK__", ask).replace("__DIALOG__", dialog).replace("__NOW__", e(nl_datetime(now)))
                 .replace("__SUMMARY__", e(summary)).replace("__BANNER__", banner_svg()).replace("__LOGO__", logo_svg(lit_col="#ffffff", hot_col="#9fd0ff", dim_col="#4b7fac", needle_col="#ffffff")).replace("__MARK__", logo_svg(cls="mark", lit_col="#ffffff", hot_col="#9fd0ff", dim_col="#3d6f9c", needle_col="#ffffff")).replace("__SW__", "".join(f"<i>{ch}</i>" for ch in "SOFTWARE")).replace("__FAVICON__", "data:image/svg+xml," + urllib.parse.quote(logo_svg(tile=True, lit_col="#ffffff", hot_col="#9fd0ff", dim_col="#3d6f9c", needle_col="#ffffff").replace(' class="logo"', '').replace("<svg ", "<svg xmlns='http://www.w3.org/2000/svg' ", 1))).replace("__LAYOUT__", layout).replace("__SEARCH__", search))
 
 import math
@@ -779,10 +801,39 @@ footer{margin-top:2rem;color:var(--muted);font-size:.9rem}
 .cats button small{display:none}.cats button.my{margin-bottom:0}.cats button.my::after{display:none}
 .row{grid-template-columns:minmax(0,1fr) auto;gap:.5rem .75rem;padding:.75rem .1rem}.who,.more{grid-column:1/-1}.dl{grid-template-columns:repeat(2,6.1rem);gap:.35rem}.was{font-size:.8rem}.more{padding-left:0}
 .search{flex:1 1 100%}.hero .art{opacity:.22}.brand{gap:.55rem}.brand .mark{width:1.6rem;height:1.6rem}.brand{flex-wrap:wrap;row-gap:0}.brand b{font-size:.94rem}.brand span{flex-basis:100%;padding-left:2.15rem}.brand b,.brand span{white-space:nowrap}.brand span{font-size:.8rem}}
-</style></head><body>
-<header class="topbar"><div class="in"><a class="brand" href="./">__MARK__<b>Software Update Watcher</b><span>by evertfrank</span></a>__SEARCH__</div></header>
+
+/* Kerstthema: alleen actief als body de class xmas heeft (1 dec t/m 6 jan) */
+body.xmas{--blue:#1d5c3a;--blue-dark:#123d26;--blue-soft:#e5f1e9;--blue-mid:#cfe4d6}
+.xmas .brand{position:relative}
+.xmas .brand .hat{position:absolute;left:.95rem;top:-.5rem;width:1.35rem;height:auto;transform:rotate(16deg);pointer-events:none}
+.xmas .hero{background:linear-gradient(100deg,#0b2c1b 0%,#15482d 55%,#1d5c3a 100%)}
+.xmas .hero .in{padding-top:1.35rem}
+.xmas .garland{position:absolute;left:0;right:0;top:-2px;height:22px;background-repeat:repeat-x;background-position:-6px 0;pointer-events:none}
+/*__GARLAND__*/
+.xmas .snow{position:absolute;inset:0;pointer-events:none;opacity:.85;
+background-image:radial-gradient(1.6px 1.6px at 18px 12px,#fff 60%,transparent 70%),radial-gradient(1.2px 1.2px at 74px 40px,#fff 60%,transparent 70%),radial-gradient(2px 2px at 132px 24px,#fff 60%,transparent 70%),radial-gradient(1.3px 1.3px at 190px 52px,#fff 60%,transparent 70%),radial-gradient(1.7px 1.7px at 246px 8px,#fff 60%,transparent 70%);
+background-size:260px 64px;animation:snow 9s linear infinite}
+@keyframes snow{to{background-position:30px 64px}}
+@media (prefers-reduced-motion:reduce){.xmas .snow{animation:none}}
+.xmas .art rect[fill="#9fd0ff"]{fill:#f2c14e}
+.xmas .mark [fill="#9fd0ff"]{fill:#f2c14e}.xmas .mark [stroke="#9fd0ff"]{stroke:#f2c14e}.xmas .mark [fill="#3d6f9c"]{fill:#3f7a58}.xmas .mark [stroke="#3d6f9c"]{stroke:#3f7a58}
+.xmas .badge,.xmas .vendors button b{background:#b3263a}
+.xmas .cats button.rec{background:#fbf0d6;color:#6f4f00}
+.xmas .cats button.rec b,.xmas .cats button.rec small{color:#94742a}
+.xmas .cats button.rec:hover{background:#f6e4b8}
+.xmas .cats button.rec[aria-current=true]{background:#a8780a;color:#fff}
+.xmas .cats button.rec[aria-current=true] b,.xmas .cats button.rec[aria-current=true] small{color:#fbe9c2}
+.xmas .cats button.my{background:#f9e4e7;color:#8e1f30}
+.xmas .cats button.my b,.xmas .cats button.my small{color:#ad5966}
+.xmas .cats button.my:hover{background:#f3d2d7}
+.xmas .cats button.my[aria-current=true]{background:#b3263a;color:#fff}
+.xmas .cats button.my[aria-current=true] b,.xmas .cats button.my[aria-current=true] small{color:#f6d3d9}
+.xmas .mine[aria-pressed=true]{background:#b3263a;border-color:#b3263a}
+.xmas footer::after{content:" Fijne feestdagen!"}
+</style></head><body class="__BODYCLASS__">
+<header class="topbar"><div class="in"><a class="brand" href="./">__HAT____MARK__<b>Software Update Watcher</b><span>by evertfrank</span></a>__SEARCH__</div></header>
 <h1 class="sr">Software Update Watcher</h1>
-<section class="hero">__BANNER__<div class="in"><p class="summary">__SUMMARY__</p><p class="checked">Laatst gecontroleerd __NOW__</p>__ASK__</div></section>
+<section class="hero">__BANNER____XMAS__<div class="in"><p class="summary">__SUMMARY__</p><p class="checked">Laatst gecontroleerd __NOW__</p>__ASK__</div></section>
 <div class="wrap">
 __LAYOUT__
 <footer>De lijst wordt elke 6 uur automatisch bijgewerkt.</footer>

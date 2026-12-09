@@ -31,6 +31,7 @@ interval_hours: 6
 # Ze komen op een programma met  category: NAAM  (hoofdletters maken niet uit).
 categories: [PA DESIGN, PA CONTROL & TUNING, CONSOLES, AUDIO INTERFACES, NETWORK, PLAYBACK & RECORDING, WIRELESS & COMMS, PLUGINS, UTILITIES]
 # fabrikant-icoontjes boven de zoekbalk (de naam bij vendor:), in deze volgorde
+# kerst: auto   # kerstthema van 1 dec t/m 6 jan; zet op true (altijd) of false (nooit)
 strip_vendors: [Shure, L-Acoustics, Lake, Audiostrom, DiGiCo, Figure 53, Meyer Sound, RME, Green-GO]
 
 # Knop "Mis je iets?" op de pagina. Laat 'endpoint' leeg en er verschijnt geen formulier.
