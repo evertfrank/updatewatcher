@@ -14,7 +14,7 @@
   "previous": "4.18.0.11",
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -53,7 +53,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -95,7 +95,7 @@
   "previous": "5.6.5",
   "changed": "2026-12-16 02:21",
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [],
   "released": "2026-12-15",
@@ -145,11 +145,11 @@
   "vendor": "Shure",
   "strip": true,
   "note": "Shure vraagt bij downloaden om je gegevens",
-  "version": "7.9.0",
-  "previous": "7.8.3",
-  "changed": null,
+  "version": "7.9.1",
+  "previous": "7.9.0",
+  "changed": "2026-12-17 19:51",
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -157,38 +157,38 @@
     "url": "https://softwarestore.shure.com/1720/?scope=registration&cart=253539&cfg=shure_2021_nr&x-pardot=instance1"
    }
   ],
-  "released": "2026-10-06",
+  "released": "2026-12-17",
   "notes": [
    "Improvements",
-   "Updates the app to link to our End User License Agreement on shure.com and adds a link to our new Data Use License Agreement.",
-   "Adds additional filter ranges for Sound Devices ARX2, ARX8, ARX16, and ARX32 receivers.",
+   "ID-16064: Improves performance when discovering ANX4 devices on the network.",
+   "ID-16125: Adds an error message when configuring channel linking fails (requires Axient Digital 1.6 or later).",
+   "ID-14794: Adds support for newer AD610 board revisions (no functional changes).",
+   "ID-14718: Improves log file rotation logic.",
+   "ID-15868: Improves CL-P and CL-S channel linking icon display (requires Axient Digital 1.6 or later).",
+   "ID-14728: Improves translations.",
    "Bug Fixes",
-   "ID-10801: When swapping frequencies with ADTD/Q, the frequencies do not update properly, and it creates a frequency conflict. Fixed since WWB7.8.1, seen since WWB 7.5.0.",
-   "ID-10055: Resolves an issue where the frequency field is empty in the Inventory Sidebar for ADXR devices after changing RF Band and reopening the sidebar without applying changes first. Seen since WWB 7.5.0.",
-   "ID-14259: Resolves an issue where battery errors are not displayed properly in Timeline or captured in Timeline System Events. Seen since WWB 7.5.0.",
-   "ID-10855: Resolves an issue where the count of selected TV channels in the TV exclusions dialog box was incorrect after changing the radius value and searching again. Seen since WWB 7.6.0.",
-   "ID-13808: Resolves an issue where the red overlay does not appear in Timeline in the RF antenna plot after toggling the channels for ANX4 (ULX-D mode), ULX-D, QLX-D, and SLX-D devices when no transmitter is present. Seen since WWB 7.6.1.",
-   "ID-15867: Resolves an issue where WWB's analytics did not capture the Operational Preset for AD PSM systems. Analytics like this help us to understand how many customers use each mode of our products so that we can improve Wireless Workbench for you. Seen since WWB 7.4.0.",
-   "ID-14452: Resolves an issue where text in the scan file recovery dialog box is cut off. Seen since WWB 7.8.0.",
-   "ID-15963: Resolves an issue where a file called 'debug.log' was generated in certain instances. Seen since WWB 7.8.0.",
-   "ID-14837: Resolves an issue where Wireless Workbench would become unresponsive while scrolling through a long list of channels recording in timeline. Seen since WWB 7.8.1.",
-   "ID-14694: Improves coordination behavior for ANX4 when channels are set to Auto antenna mode.",
-   "ID-15976: Resolves an issue where duplicate AD PSM channels appear in the inventory after closing and re-opening a show file when in Narrowband, Spatial Diversity mode before the device comes online again. Seen since WWB 7.8.2.",
-   "ID-15965: Resolves an issue where a receiver with Access Control enabled and locked is hard to see in the Scan sidebar without hovering over the row with the mouse. Seen since WWB 7.8.2.",
-   "ID-15928: Resolves a potential security issue related to unsanitized text handling within Wireless Workbench.",
-   "ID-15853: Resolves an issue where Wireless Workbench would not consistently report a hot battery status for ADXR portables. Requires AD PSM firmware 1.4.13 or later.",
-   "ID-15846: Resolves an issue where a frequency marker on the plot can be moved around even if a frequency is locked in the coordination workspace. Seen since WWB 7.8.2.",
-   "ID-14961: Resolves a security issue where an attacker might be able to manipulate memory or expose values otherwise meant to be hidden in certain scenarios.",
-   "ID-14937: Resolves an issue where Wireless Workbench does not properly report when an ANX4's firmware is invalid by placing an asterisk (*) after the firmware version. Seen since WWB 7.8.2.",
-   "ID-14807: Resolves a crash where Wireless Workbench would crash on device discovery. Seen since WWB 7.8.2.",
-   "ID-14731: Resolves an issue where ADXR battery errors are not displayed in the AD610 connections tab. Seen since WWB 7.8.2.",
-   "ID-15946: Resolves a crash when Timeline is running for extended periods with 120 channels as well as many channel strips are shown. Seen since WWB 7.8.3.",
-   "ID-15915: Resolves an issue where text related to analytics in the Preferences dialog was cut off in certain circumstances. Seen since WWB 7.8.3.",
-   "ID-15911: Resolves a crash when changing the operational preset on ADPSM transmitters while deployment is in progress.",
-   "ID-15908: Resolves a crash caused by a race condition.",
-   "ID-15888: Resolves an issue where Wireless Workbench would crash on launch. Seen since WWB 7.8.3.",
+   "ID-9755: Resolves and issue where receiver offline and online events are not displayed as Timeline system events for ADXR when Mini-Timeline is unchecked (seen since WWB 7.4.0).",
+   "ID-10865: Resolves an issue where the frequency dropdown menu is blank for offline ANX4 devices loaded from a show file (seen since WWB 7.6.0).",
+   "ID-14964: Review automated JFROG scans. We can close this ticket.",
+   "ID-14473: Improves performance for systems with large quantities of Showlink-enabled transmitters.",
+   "ID-15749: Resolves an issue where ADXR receivers disappear from the inventory and monitor pages in certain scenarios after going out of range or offline (seen since WWB 7.8.1).",
+   "ID-14735: Resolves an issue where users cannot import scans from ADX5D in some scenarios (seen since WWB 7.1.0).",
+   "ID-14974: Resolves an issue where the toolbar becomes unresponsive in certain scenarios where Wireless Workbench is open for a very long time (seen since WWB 7.8.2).",
+   "ID-15892: Resolves an issue where SLX-D systems did not report RF overload at the correct threshold.",
+   "ID-16067: Corrects an issue where text in the Scan File Recovery dialog box is cut off on macOS.",
+   "ID-16119: Resolves a crash when navigating between sections of the app in certain scenarios.",
+   "ID-16099: Adds ADTD and ADTQ 4\u2011channel wideband, spatial diversity and 4\u2011channel wideband operational preset configuration options for bands G53, G54, G55, G56J, G56K, K56, L60, X51, X57, and Z16.",
+   "ID-16098: Resolves an issue where stale IP addresses are shown in the inventory after receivers switch from self-assigned IP addresses to DHCP addresses after obtaining a lease.",
+   "ID-16089: Adds the Preferred Access Point ID to the AD610 monitor strip.",
+   "ID-16143: Resolves a crash when the application is idle in certain scenarios.",
+   "ID-16166: Resolves a crash when the application is recording timeline with many devices for multiple days.",
+   "ID-16199: Resolves an issue where ULXD4Q channels 1 and 2 don't show channel names in Timeline and Monitoring views when channels 3 and 4 are configured for Frequency Diversity mode (seen since WWB 7.9.0).",
+   "ID-16337: Resolves an issue in Timeline where RF loss on channel 1 of a ULXD4D or ULXD4Q incorrectly indicated RF loss on other channels on the same receiver (seen since WWB 7.9.0).",
    "Known Issues",
-   "ID-14603: WWB7 may hang (become unresponsive) when attempting to exit in scenarios where network devices are repeatedly power cycled."
+   "ID-14603: WWB7 may hang (become unresponsive) when attempting to exit in scenarios where network devices are repeatedly power cycled.",
+   "ID-14402: WWB presents a Merge Settings dialog erroneously when AD PSM operational presets are changed and the devices becomes unresponsive briefly.",
+   "ID-10561: Custom G/Ch group imports for ANX4/AD4 receivers are rejected in some cases where transmitters are operating outside of the group/channel range.",
+   "ID-8769: When an ANX4 or ADT device is locked and then goes offline, it shows as 'locked' instead of its offline device properties from the inventory sidebar. (Only online devices should display as locked.)"
   ],
   "notes_url": "https://www.shure.com/en-us/support/downloads/software-firmware-archive/wireless-workbench",
   "notes_label": "Alle versies en release notes"
@@ -204,11 +204,11 @@
   "vendor": "Shure",
   "strip": true,
   "note": "Ook voor ADX1, ADX1M, ADX2, ADX2FD, AD3 en ADX3; installeren via Shure Update Utility",
-  "version": "1.6.18",
-  "previous": null,
-  "changed": null,
+  "version": "1.6.23",
+  "previous": "1.6.18",
+  "changed": "2026-12-17 19:51",
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -216,16 +216,10 @@
     "url": "https://www.shure.com/en-EU/products/software/suu"
    }
   ],
-  "released": "2026-10-06",
+  "released": "2026-12-16",
   "notes": [
-   "New Features",
-   "Adds support for new 1.x GHz transmitter variants",
-   "Adds Preferred Access Point support for compatible ADX transmitters, allowing users to assign a preferred AD610 in systems with multiple ShowLink access points",
    "Improvements",
-   "Improves Preferred Access Point discovery and selection",
-   "Improves RF mute retention after transmitter restart",
-   "Includes general performance and reliability improvements",
-   "Bug fixes",
+   "General stability improvements and minor bug fixes",
    "Known Issues",
    "In some environments, a transmitter may not immediately select its preferred access point. ShowLink performance can be affected by RF conditions and access-point placement."
   ],
@@ -247,7 +241,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -278,7 +272,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -318,7 +312,7 @@
   "previous": "2026.2.1",
   "changed": "2026-12-09 16:50",
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [],
   "released": "2026-12",
@@ -363,7 +357,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [],
   "released": "2026-10",
@@ -394,7 +388,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [],
   "released": "2026-01-05",
@@ -417,7 +411,7 @@
   "previous": "2026.2.2",
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -453,7 +447,7 @@
   "previous": "2.5.3",
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -485,7 +479,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -548,7 +542,7 @@
   "previous": "8.1.7",
   "changed": "2026-12-01 02:52",
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -576,7 +570,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -627,7 +621,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -659,7 +653,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -691,7 +685,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -719,7 +713,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -751,7 +745,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -783,7 +777,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -815,7 +809,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -847,7 +841,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [],
   "released": "2026-06-24",
@@ -870,7 +864,7 @@
   "previous": "1.0.1.4",
   "changed": "2026-12-09 13:57",
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -906,7 +900,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [],
   "released": null,
@@ -931,7 +925,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -963,7 +957,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -995,7 +989,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1027,7 +1021,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1059,7 +1053,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1091,7 +1085,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1123,7 +1117,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1155,7 +1149,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1187,7 +1181,7 @@
   "previous": "0.56.4",
   "changed": "2026-12-13 14:31",
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [],
   "released": "2026-12-13",
@@ -1210,7 +1204,7 @@
   "previous": null,
   "changed": null,
   "error": "geen versie gevonden (regex klopt niet meer?)",
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1242,7 +1236,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [],
   "released": "2026-06-12",
@@ -1267,7 +1261,7 @@
   "previous": "1.1.1",
   "changed": "2026-12-16 13:59",
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1300,8 +1294,8 @@
   "version": "1.12.1",
   "previous": null,
   "changed": null,
-  "error": null,
-  "checked": "2026-12-17 13:57",
+  "error": "HTTP Error 502: Bad Gateway",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1333,7 +1327,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1367,7 +1361,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1426,7 +1420,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1458,7 +1452,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1492,7 +1486,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1524,7 +1518,7 @@
   "previous": "10.2.3",
   "changed": "2026-12-09 20:11",
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1556,7 +1550,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1587,8 +1581,8 @@
   "version": "5.8.2.2",
   "previous": null,
   "changed": null,
-  "error": null,
-  "checked": "2026-12-17 13:57",
+  "error": "<urlopen error timed out>",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [],
   "released": "2026-01",
@@ -1611,7 +1605,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [],
   "released": null,
@@ -1630,11 +1624,11 @@
   "vendor": "Yamaha",
   "strip": true,
   "note": "Offline editor voor DM7 en DM5; download na inloggen bij Yamaha en akkoord met de licentie",
-  "version": "2.0.1",
-  "previous": "2.0.2",
-  "changed": "2026-12-15 14:48",
+  "version": "2.0.2",
+  "previous": "2.0.1",
+  "changed": "2026-12-17 19:51",
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1666,7 +1660,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1694,7 +1688,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1722,7 +1716,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1750,7 +1744,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1778,7 +1772,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1806,7 +1800,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1834,7 +1828,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1862,7 +1856,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1890,7 +1884,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1918,7 +1912,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1946,7 +1940,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -1974,7 +1968,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -2002,7 +1996,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -2032,7 +2026,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -2060,7 +2054,7 @@
   "previous": null,
   "changed": null,
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
@@ -2092,7 +2086,7 @@
   "previous": "Mac 4.34 \u00b7 Windows 1.0.40",
   "changed": "2026-12-14 14:59",
   "error": null,
-  "checked": "2026-12-17 13:57",
+  "checked": "2026-12-17 19:51",
   "tracked": true,
   "downloads": [
    {
