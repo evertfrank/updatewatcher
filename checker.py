@@ -84,7 +84,8 @@ def fetch(url):
 def debug_dump(name, page):
     print(f"--- DEBUG {name}: {len(page)} tekens ontvangen", flush=True)
     if len(page) < 3000:   # korte reactie: waarschijnlijk een blokkade- of doorverwijspagina, laat zien wat erin staat
-        print("     INHOUD", " ".join(re.sub(r"<[^>]+>", " ", page).split())[:400], flush=True)
+        txt = " ".join(re.sub(r"<[^>]+>", " ", page).split())
+        print("     INHOUD", (txt or "(geen tekst) " + " ".join(page.split()))[:500], flush=True)
     show = lambda tag, items, n: [print("    ", tag, " ".join(m.split())[:200], flush=True) for m in items[:n]]
     show("INPUT", re.findall(r"<input[^>]*(?:version|release)[^>]*>", page, re.I), 20)
     show("DATA ", re.findall(r"data-[\w-]*(?:version|release)[\w-]*=\"[^\"]*\"", page, re.I), 10)

@@ -493,24 +493,26 @@ items:
     previous_from_page: false
     date_regex: 'Latest build:.{0,200}?released\s*(?:<[^>]*>\s*)*(\d{4}-\d{2}-\d{2})'
     link: https://cntrlld.com/download
-    note: Alleen macOS (VST3 en AU)
+    note: VST3 en AU op Mac, VST3 op Windows
     downloads:
-      - {label: Mac, regex: 'href=["'']([^"'']*SPECTRA-v{version}\.pkg)["'']'}
+      - {label: Mac, regex: 'href=["'']([^"'']*SPECTRA-v?{version}\.pkg)["'']'}
+      - {label: Windows, regex: 'href=["'']([^"'']*SPECTRA-v?{version}-Setup\.exe)["'']'}
   - name: cntrlld ClearVox
     vendor: cntrlld
     website: https://cntrlld.com/clearvox
     category: PLUGINS
     url: https://cntrlld.com/clearvox
-    regex: 'current build\s*(?:<[^>]*>\s*)*v?(\d+\.\d+\.\d+)'
+    regex: '<span class="ver">\s*v?(\d+\.\d+\.\d+)\s*</span>'   # bovenste kaart bij "What's new" = nieuwste
     previous_from_page: false
-    date_regex: '{version}.{0,300}?(\d{4}-\d{2}-\d{2})'
-    link: https://cntrlld.com/clearvox/download
+    date_regex: '<span class="ver">\s*v?{version}\s*</span>\s*<span class="date">(\d{4}-\d{2}-\d{2})'
+    link: https://cntrlld.com/clearvox
     downloads:
-      - {label: Mac, url: "https://cntrlld.com/clearvox/download"}
+      - {label: Mac, url: "https://cntrlld.com/clearvox/download?os=mac"}
+      - {label: Windows, url: "https://cntrlld.com/windows?get=clearvox"}
     notes_regex: '<span class="ver">\s*{version}\s*</span>.*?<ul>(.*?)</ul>'   # tekst uit "What's new" bij de huidige versie
     notes_url: https://cntrlld.com/clearvox
     notes_label: Wat is nieuw
-    note: Alleen macOS (VST3 en AU), beta
+    note: VST3 en AU op Mac, VST3 op Windows
   - name: Alpha Labs De-Feedback
     vendor: Alpha Labs
     category: PLUGINS
@@ -563,7 +565,7 @@ items:
     icon_site: https://www.kemper-amps.com
     website: https://www.kemper-amps.com/rig-manager
     url: https://www.kemper-amps.com/download/load?order=latest&category_id=12&category_name=Rig+Manager   # lijst die hun downloadpagina zelf ophaalt, nieuwste eerst
-    regex: 'Rig Manager (\d+\.\d+\.\d+) for macOS'
+    regex: 'Rig Manager (\d+\.\d+\.\d+) for macOS\\u003C'   # zonder "Public Beta"
     previous_from_page: false
     date_regex: 'Rig Manager {version} for macOS.*?Date: (\d{4}-\d{2}-\d{2})'
     notes_regex: 'Rig Manager {version} for macOS\\u003C\\/h5\\u003E.*?\\u003Cpre.*?\\u003E(.*?)\\u003C\\/pre'
