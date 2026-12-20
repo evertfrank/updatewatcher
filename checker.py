@@ -606,7 +606,7 @@ def snowfall_css():
             layers.append(f"radial-gradient(circle at {x}px {y}px,{col} {r}px,transparent {r + .7:.1f}px)")
             sizes.append(f"{w}px {h}px")
         css.append(f".xmas .snowfall i:nth-child({n}){{background-image:{','.join(layers)};background-size:{','.join(sizes)};"
-                   f"animation-duration:{dur}s,{dur // 3}s;opacity:{op}}}")
+                   f"animation-duration:{dur}s;opacity:{op}}}")
     return "\n".join(css)
 
 def render(items, now, contact=None, categories=None, strip=None, kerst="auto"):
@@ -854,15 +854,14 @@ body.xmas{--blue:#1d5c3a;--blue-dark:#123d26;--blue-soft:#e5f1e9;--blue-mid:#cfe
 .xmas .hero .in{padding-top:1.35rem}
 .xmas .garland{position:absolute;left:0;right:0;top:-2px;height:22px;background-repeat:repeat-x;background-position:-6px 0;pointer-events:none}
 /*__GARLAND__*/
-.xmas .snow{position:absolute;inset:0;pointer-events:none;opacity:.85;
+.xmas .snow{position:absolute;left:0;right:0;top:-64px;bottom:0;pointer-events:none;opacity:.85;will-change:transform;
 background-image:radial-gradient(1.6px 1.6px at 18px 12px,#fff 60%,transparent 70%),radial-gradient(1.2px 1.2px at 74px 40px,#fff 60%,transparent 70%),radial-gradient(2px 2px at 132px 24px,#fff 60%,transparent 70%),radial-gradient(1.3px 1.3px at 190px 52px,#fff 60%,transparent 70%),radial-gradient(1.7px 1.7px at 246px 8px,#fff 60%,transparent 70%);
 background-size:260px 64px;animation:snow 9s linear infinite}
-@keyframes snow{to{background-position:30px 64px}}
-.xmas .snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+@keyframes snow{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,64px,0)}}
+.xmas .snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;contain:strict}
 .xmas .topbar,.xmas .hero,.xmas .wrap{position:relative;z-index:1}   /* sneeuw alleen op de achtergrond, achter de vlakken */
-.xmas .snowfall i{position:absolute;left:-20px;right:-20px;top:-600px;height:calc(100% + 600px);animation:fall linear infinite,sway ease-in-out infinite alternate}
-@keyframes fall{from{transform:translateY(0)}to{transform:translateY(600px)}}
-@keyframes sway{from{margin-left:-10px}to{margin-left:10px}}
+.xmas .snowfall i{position:absolute;left:-20px;right:-20px;top:-600px;height:calc(100% + 600px);animation:fall linear infinite;will-change:transform;backface-visibility:hidden}
+@keyframes fall{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(8px,150px,0)}50%{transform:translate3d(0,300px,0)}75%{transform:translate3d(-8px,450px,0)}100%{transform:translate3d(0,600px,0)}}
 .xmas .snowman-link{display:inline-flex;flex:none;border-radius:6px;cursor:pointer}
 .xmas .snowman-link:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .xmas .snowman-link:hover .sm-body{animation-duration:.6s}
@@ -872,6 +871,7 @@ background-size:260px 64px;animation:snow 9s linear infinite}
 .xmas .sm-left{transform-origin:16px 44px}.xmas .sm-right{transform-origin:48px 44px;animation-delay:-.55s}
 @keyframes sm-dance{0%,100%{transform:translateY(0) rotate(-7deg)}25%{transform:translateY(-4px) rotate(0)}50%{transform:translateY(0) rotate(7deg)}75%{transform:translateY(-4px) rotate(0)}}
 @keyframes sm-wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@media (max-width:760px){.xmas .snowfall i:nth-child(1){display:none}}   /* telefoon: een laag minder */
 @media (prefers-reduced-motion:reduce){.xmas .snowfall i,.xmas .sm-body,.xmas .sm-arm{animation:none}}
 @media (prefers-reduced-motion:reduce){.xmas .snow{animation:none}}
 .xmas .art rect[fill="#9fd0ff"]{fill:#f2c14e}
