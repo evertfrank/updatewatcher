@@ -609,6 +609,31 @@ def snowfall_css():
                    f"animation-duration:{dur}s;opacity:{op}}}")
     return "\n".join(css)
 
+def vuurwerk_actief(now):
+    """Vuurwerk rond oud en nieuw: van 20 december t/m 6 januari (alleen als het kerstthema aan staat)."""
+    d = datetime.datetime.strptime(now, FMT)
+    return (d.month == 12 and d.day >= 20) or (d.month == 1 and d.day <= 6)
+
+def firework_css():
+    """Vuurwerkpijlen als kleine plaatjes: alleen schalen en vervagen, licht voor de telefoon."""
+    import math
+    def burst(col, col2):
+        rays = []
+        for k in range(14):
+            a = 2 * math.pi * k / 14
+            x1, y1, x2, y2 = 32 + 9 * math.cos(a), 32 + 9 * math.sin(a), 32 + 27 * math.cos(a), 32 + 27 * math.sin(a)
+            c = col if k % 2 else col2
+            rays.append(f"<path d='M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}' stroke='{c}' stroke-width='2.2' stroke-linecap='round'/>"
+                        f"<circle cx='{32 + 30 * math.cos(a):.1f}' cy='{32 + 30 * math.sin(a):.1f}' r='1.6' fill='{c}'/>")
+        svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>" + "".join(rays) + "</svg>"
+        return 'url("data:image/svg+xml;utf8,' + svg.replace("#", "%23").replace("<", "%3C").replace(">", "%3E") + '")'
+    kleuren = (("#f2c14e", "#fff6d8"), ("#ff6b6b", "#ffd0d0"), ("#9fd0ff", "#ffffff"), ("#7ee2a8", "#f2c14e"), ("#f7a1ff", "#ffffff"))
+    plekken = ((43, 3, 0.0, 3.4), (51, 9, 1.3, 3.9), (58, 1, 2.4, 3.6), (47, 6, 3.1, 4.2), (62, 7, 0.7, 3.8))   # links%, boven px, vertraging s, duur s (in de lege ruimte van de bovenbalk)
+    css = []
+    for n, ((c1, c2), (left, top, delay, dur)) in enumerate(zip(kleuren, plekken), 1):
+        css.append(f".xmas .fw:nth-child({n}){{left:{left}%;top:{top}px;background-image:{burst(c1, c2)};animation-delay:{delay}s;animation-duration:{dur}s}}")
+    return "\n".join(css)
+
 def render(items, now, contact=None, categories=None, strip=None, kerst="auto"):
     e = html.escape
     # categorieën uit software.yml (volgorde = volgorde van de zijbalk); een categorie die alleen bij een programma staat komt erbij
@@ -656,9 +681,12 @@ def render(items, now, contact=None, categories=None, strip=None, kerst="auto"):
         ask = f'<a class="ask" href="mailto:{e(mail)}?subject=Software%20updates">Mis je iets?</a>'
     xmas = kerst_actief(now, kerst)
     page = PAGE.replace("__BODYCLASS__", "xmas" if xmas else "").replace("__HAT__", HAT if xmas else "")
-    page = page.replace("__XMAS__", '<div class="snow" aria-hidden="true"></div><div class="garland" aria-hidden="true"></div>' if xmas else "")
-    page = page.replace("/*__GARLAND__*/", f".xmas .garland{{background-image:{garland_css()}}}\n" + (snowfall_css() if xmas else ""))
+    fw = xmas and vuurwerk_actief(now)
+    page = page.replace("__XMAS__", ('<div class="snow" aria-hidden="true"></div>'
+                                     + '<div class="garland" aria-hidden="true"></div>') if xmas else "")
+    page = page.replace("/*__GARLAND__*/", f".xmas .garland{{background-image:{garland_css()}}}\n" + (snowfall_css() if xmas else "") + ("\n" + firework_css() if fw else ""))
     kleurplaat = "https://kerstman.net/kleurplaten/kleurplaat-kerstman-met-de-post-uitdagend.pdf"
+    page = page.replace("__FIREWORKS__", '<div class="fireworks" aria-hidden="true">' + '<i class="fw"></i>' * 5 + '</div>' if fw else "")
     page = page.replace("__SNOWMAN__", (f'<a class="snowman-link" href="{kleurplaat}" target="_blank" rel="noopener" '
                                         f'title="Download een kerstkleurplaat" aria-label="Download een kerstkleurplaat (pdf)">{SNOWMAN}</a>') if xmas else "")
     page = page.replace("__SNOWFALL__", '<div class="snowfall" aria-hidden="true"><i></i><i></i><i></i></div>' if xmas else "")
@@ -871,6 +899,13 @@ background-size:260px 64px;animation:snow 9s linear infinite}
 .xmas .sm-left{transform-origin:16px 44px}.xmas .sm-right{transform-origin:48px 44px;animation-delay:-.55s}
 @keyframes sm-dance{0%,100%{transform:translateY(0) rotate(-7deg)}25%{transform:translateY(-4px) rotate(0)}50%{transform:translateY(0) rotate(7deg)}75%{transform:translateY(-4px) rotate(0)}}
 @keyframes sm-wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.xmas .topbar{overflow:hidden}
+.xmas .fireworks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.xmas .topbar .in{position:relative}
+.xmas .fw{position:absolute;width:64px;height:64px;margin-left:-32px;background-size:contain;background-repeat:no-repeat;opacity:0;transform:scale(.15);will-change:transform,opacity;animation:fw-pop 3.6s ease-out infinite}
+@keyframes fw-pop{0%{opacity:0;transform:scale(.15)}6%{opacity:1}40%{opacity:.95;transform:scale(1)}62%{opacity:0;transform:scale(1.12) translateY(6px)}100%{opacity:0;transform:scale(1.12) translateY(6px)}}
+@media (max-width:760px){.xmas .fw{width:40px;height:40px;margin-left:-20px;top:4px!important}.xmas .fw:nth-child(1){left:76%!important}.xmas .fw:nth-child(2){left:90%!important}.xmas .fw:nth-child(3){left:83%!important}.xmas .fw:nth-child(n+4){display:none}}
+@media (prefers-reduced-motion:reduce){.xmas .fireworks{display:none}}
 @media (max-width:760px){.xmas .snowfall i:nth-child(1){display:none}}   /* telefoon: een laag minder */
 @media (prefers-reduced-motion:reduce){.xmas .snowfall i,.xmas .sm-body,.xmas .sm-arm{animation:none}}
 @media (prefers-reduced-motion:reduce){.xmas .snow{animation:none}}
@@ -890,7 +925,7 @@ background-size:260px 64px;animation:snow 9s linear infinite}
 .xmas .mine[aria-pressed=true]{background:#b3263a;border-color:#b3263a}
 .xmas footer::after{content:" Fijne feestdagen!"}
 </style></head><body class="__BODYCLASS__">__SNOWFALL__
-<header class="topbar"><div class="in"><a class="brand" href="./">__HAT____MARK__<b>Software Update Watcher</b><span>by evertfrank</span></a>__SEARCH__</div></header>
+<header class="topbar">__FIREWORKS__<div class="in"><a class="brand" href="./">__HAT____MARK__<b>Software Update Watcher</b><span>by evertfrank</span></a>__SEARCH__</div></header>
 <h1 class="sr">Software Update Watcher</h1>
 <section class="hero">__BANNER____XMAS__<div class="in"><p class="summary">__SUMMARY__</p><p class="checked">Laatst gecontroleerd __NOW__</p>__ASK____SNOWMAN__</div></section>
 <div class="wrap">
