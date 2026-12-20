@@ -87,6 +87,8 @@ items:
     notes_page: "https://qlab.app/release-notes/{version}"
     notes_regex: '<h2[^>]*>\s*{version}\s*</h2>(.*?)(?=<h2|<footer|$)'   # alles onder het versienummer
     link: https://qlab.app/downloads/QLab.dmg
+    downloads:
+      - {label: Mac, url: "https://qlab.app/downloads/QLab.dmg"}   # QLab bestaat alleen voor macOS
   - name: Shure Wireless Workbench
     vendor: Shure
     icon_text: WWB
@@ -116,7 +118,7 @@ items:
     notes_url: https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ad1-ad2-adx1-adx1m-adx2-and-adx2fd-axient-digital-transmitters
     notes_label: Alle versies en release notes
     downloads:
-      - {label: Shure Update Utility, url: "https://www.shure.com/en-EU/products/software/suu"}
+      - {label: Download, url: "https://www.shure.com/en-EU/products/software/suu"}   # gaat naar Shure Update Utility
     note: Ook voor ADX1, ADX1M, ADX2, ADX2FD, AD3 en ADX3; installeren via Shure Update Utility
   - name: Shure ULX-D zenders firmware (ULXD1/ULXD2)
     vendor: Shure
@@ -132,7 +134,7 @@ items:
     notes_url: https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ulxd1-2-wireless-transmitter
     notes_label: Alle versies en release notes
     downloads:
-      - {label: Shure Update Utility, url: "https://www.shure.com/en-EU/products/software/suu"}
+      - {label: Download, url: "https://www.shure.com/en-EU/products/software/suu"}   # gaat naar Shure Update Utility
     note: Ook voor ULXD6/8; installeren via Shure Update Utility
   - name: Shure ULX-D ontvangers firmware (ULXD4/4D/4Q)
     vendor: Shure
@@ -148,7 +150,7 @@ items:
     notes_url: https://www.shure.com/en-EU/support/downloads/software-firmware-archive/ulxd4q-quad-channel-digital-wireless-receiver
     notes_label: Alle versies en release notes
     downloads:
-      - {label: Shure Update Utility, url: "https://www.shure.com/en-EU/products/software/suu"}
+      - {label: Download, url: "https://www.shure.com/en-EU/products/software/suu"}   # gaat naar Shure Update Utility
     note: Versie van de ULXD4Q; ULXD4 en ULXD4D krijgen meestal dezelfde versie. Installeren via Shure Update Utility
   - name: L-Acoustics Network Manager
     vendor: L-Acoustics

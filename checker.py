@@ -831,7 +831,7 @@ a.name:hover,a.name:focus-visible{color:var(--blue);text-decoration-color:curren
 .dl{display:grid;grid-template-columns:repeat(2,6.6rem);gap:.4rem;justify-content:end}
 .slot{display:flex;flex-direction:column;gap:.4rem}
 .slot .btn{justify-content:center}
-.btn{display:inline-flex;align-items:center;gap:.4rem;min-height:2.3rem;padding:.3rem .8rem;border:1px solid var(--blue);border-radius:4px;background:#fff;color:var(--blue);font-size:.9rem;font-weight:600;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.btn{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;min-height:2.3rem;padding:.3rem .8rem;border:1px solid var(--blue);border-radius:4px;background:#fff;color:var(--blue);font-size:.9rem;font-weight:600;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
 .btn:hover{background:var(--blue);color:#fff}
 .btn svg{width:1.05em;height:1.05em;flex:none;position:relative;top:-.08em}
 .btn svg.apple{width:.72em;height:.9em;top:-.1em}
